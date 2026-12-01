@@ -1,0 +1,19 @@
+[
+  "PaperSchurApproximation",
+  "PaperCompactCompression",
+  "PaperReverseSchur",
+  "PaperInertia",
+  "PaperSpectralGap",
+  "PaperPositiveGap",
+  "PaperGalerkin",
+  "PaperRelativeIndex",
+  "PaperProjectedSchur",
+  "PaperSchurSquare",
+  "PaperHessianRotation",
+  "PaperHessianGalerkin",
+  "PublicHilbertExhaustion",
+  "PaperBasisIndex",
+  "PaperSchurFiniteIndex",
+  "PublicOrthogonalAssembly",
+  "PublicCountableHilbertBasis"
+]

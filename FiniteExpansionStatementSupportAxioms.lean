@@ -1,0 +1,8 @@
+import FiniteExpansionSameIntervalCoefficients
+import FiniteExpansionCorrectorStatement
+
+#print axioms RadialPower.ExpansionParameterInterval.uniform_actual_coefficient_C1_p
+#print axioms RadialPower.FirstCorrectorClassicalStatement
+#print axioms RadialPower.firstCorrector_classical_statement
+#print axioms RadialPower.FirstCorrectorMomentStatement
+#print axioms RadialPower.firstCorrector_moment_statement

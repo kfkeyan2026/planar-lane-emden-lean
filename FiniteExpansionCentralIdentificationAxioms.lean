@@ -1,0 +1,37 @@
+import FiniteExpansionMixedCoefficient
+import FiniteExpansionRatioIdentification
+import FiniteExpansionShiftedCoefficient
+import FiniteExpansionCorrectorGerm
+import FiniteExpansionCentralCorrector
+import FiniteExpansionCentralEntire
+
+#print axioms RadialPower.firstPartial
+#print axioms RadialPower.secondPartial
+#print axioms RadialPower.firstPartial_eq_fderiv
+#print axioms RadialPower.secondPartial_eq_fderiv
+#print axioms RadialPower.firstPartial_contDiffAt
+#print axioms RadialPower.secondPartial_contDiffAt
+#print axioms RadialPower.partial_deriv_comm
+#print axioms RadialPower.firstPartial_congr_eventually
+#print axioms RadialPower.second_first_first_comm
+#print axioms RadialPower.half_second_parameter_coefficient_contDiffAt
+#print axioms RadialPower.half_second_parameter_coefficient_hasDerivAt
+#print axioms RadialShooting.Solution.shiftedRatioCoefficient
+#print axioms RadialShooting.Solution.shiftedRatioCoefficient_contDiffAt
+#print axioms RadialShooting.Solution.shiftedRatioCoefficient_hasDerivAt
+#print axioms RadialPower.ratioBranch_matches_power_family
+#print axioms RadialPower.same_positive_germ_same_value
+#print axioms RadialPower.same_positive_germ_same_right_derivative
+#print axioms RadialPower.shifted_even_sqrt_hasDerivWithinAt
+#print axioms RadialShooting.Solution.realPairEvaluation
+#print axioms RadialShooting.Solution.realPairEvaluation_apply
+#print axioms RadialShooting.correctorPairFamily
+#print axioms RadialShooting.shiftedRatioBranch_first_jet_matches_family
+#print axioms RadialShooting.shiftedRatioCoefficient_matches_corrector_family
+#print axioms RadialShooting.shiftedRatioBranch_zero_matches_entire_family
+#print axioms RadialShooting.correctorPairFamily_shift_hasDerivAt
+#print axioms RadialShooting.correctorPairFamily_shift_contDiffAt
+#print axioms RadialShooting.correctorPairFamily_hasDerivAt
+#print axioms RadialShooting.correctorPairFamily_contDiffAt
+#print axioms RadialShooting.entirePairFamily_shift_hasDerivAt
+#print axioms RadialShooting.entirePairFamily_hasDerivAt_from_ratioBranch

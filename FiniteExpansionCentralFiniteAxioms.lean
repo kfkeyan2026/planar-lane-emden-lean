@@ -1,0 +1,3 @@
+import FiniteExpansionCentralFinite
+
+#print axioms RadialPower.finitePairFamily_hasDerivAt_from_ratioBranch

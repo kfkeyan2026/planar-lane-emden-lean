@@ -1,0 +1,19 @@
+import FiniteExpansionNamedCoefficientC1
+import FiniteExpansionCoefficientBounds
+import FiniteExpansionActualCoefficientExpansion
+
+#print axioms RadialPower.momentInitialOffset
+#print axioms RadialPower.momentInitialOffset_differentiable
+#print axioms RadialPower.finiteCoefficientMap
+#print axioms RadialPower.entireCoefficientMap
+#print axioms RadialPower.finiteCoefficientMap_eq_named
+#print axioms RadialPower.entireCoefficientMap_eq_integrals
+#print axioms RadialPower.coefficientC1Remainder
+#print axioms RadialPower.coefficientC1Remainder_eq_moment
+#print axioms RadialPower.ExpansionParameterInterval.uniform_named_coefficient_C1_remainder
+#print axioms RadialPower.correctorMomentFamily_C1_bound_compact
+#print axioms RadialPower.coefficientC1Distance
+#print axioms RadialPower.coefficientC1Distance_le_remainder
+#print axioms RadialPower.ExpansionParameterInterval.uniform_coefficient_C1_expansion
+#print axioms RadialPower.finiteCoefficientMap_eq_power_named
+#print axioms RadialPower.finite_expansion_actual_coefficient_C1

@@ -1,0 +1,34 @@
+Upstream source: https://github.com/qinz1yang/differential-geometry
+Fixed commit: fd2f07fba4c6c102ba626c59153ad98da8f0d442
+Upstream license: Apache License 2.0; reproduced in UPSTREAM_LICENSE.txt.
+
+The three candidate modules retain their upstream source headers. The only
+adaptations are two simplifier calls in CompositionBounds.lean needed to compile
+with this proof project's fixed Lean 4.33.1 toolchain. The exact changes are in
+lean_4_33_1_compatibility.patch. Rescaling.lean and QuadraticJetZeroExtension.lean
+are unchanged from the fixed upstream commit.
+
+Compilation and two independent reviews certify only these fixed candidates.
+They do not certify the whole upstream repository or additional manuscript results.
+
+Additional audited, unchanged modules from the same fixed commit are stored in
+radial_integration_candidates/: RadialIntegral.lean, Measure/Parametric/FiniteIntegral.lean,
+and RadialIntegralSmoothness.lean. Their complete kernel-constant audits and both
+independent reviews are recorded in that folder's acceptance.json. No Lean source
+changes were made; git_blob_provenance.json distinguishes original Git LF bytes
+from the Windows CRLF checkout bytes. These modules are used in the actual planar
+corrector C2 proof. Their finite radial homotopy integrals are not asserted to
+prove smoothness of improper mass integrals on the half-line.
+
+Additional adapted theorem: DifferentialGeometry/Analysis/Calculus/SmoothExtension/Local.lean
+from the same fixed commit is used in FiniteExpansionLocalExtension.lean. Its
+theorem exists_contDiff_extension is renamed exists_finite_contDiff_extension
+in namespace RadialPower. Imports, mathematical statement and proof are unchanged
+after that renaming and line-ending normalization. Attribution and audit commands
+are added. Both independent reviews verify the original Git blob
+a05673778e12845bee8a707c893e188eb30aec0d (SHA256
+ec1519bf119ac9859a6d86543ddd40c822c4ef56fc0a9fc885b5cd9ce7f34fd8).
+Evidence: round14_review_a/even_root_library_provenance.json and
+round14_review_b/even_root_provenance_evidence.json in the parent outputs folder.
+This finite-dimensional local extension theorem is used in the actual
+even-branch to right-half-plane regularity proof; it does not certify the full paper.

@@ -1,0 +1,9 @@
+Private research source attribution / 个人科研源码致谢
+
+frenzymath/HolomorphicAnosov and contributors; the repository describes work by the SHEAF team.
+We thank the original authors for the formalization of Euclidean distributions and local regularity.
+Commit 65f2b33a7309de661a8500e4642e5609a537a8ff, https://github.com/frenzymath/HolomorphicAnosov.
+These files retain their original attribution. The upstream repository lists no root license.
+PDELib's private research integration adapts imports and proofs to the pinned compiler.
+This notice records attribution and does not supply a license for the original works.
+See provenance/anosov-private.json for the corresponding files and hashes.

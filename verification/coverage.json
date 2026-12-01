@@ -1,0 +1,2474 @@
+{
+  "manuscript_sha256": "231eb6aa86f5876aad33a315f9e69521cad4582208256b68f6f75a036603e944",
+  "entries": [
+    {
+      "number": "1.1",
+      "kind": "theorem",
+      "labels": [
+        "thm:general-energy-main"
+      ],
+      "start": 148,
+      "end": 173,
+      "status": "原假设下完整",
+      "scope_zh": "原有界连通C²,α域：最小能量真实取到，8πe−PEmin的正双侧对数阶估计；任意有界PE路径及预给子列，两能量同一进一步子列集中于共同非空有限原子集，每项质量≥8πe。域内紧集先于路径选择，limsup PE<16πe给单原子真实Robin临界点；字面o(P⁻²)能量超额给全列PE→8πe且每个集中点均为全局Robin最小点。无指数比限制。",
+      "lean_files": [
+        "PaperTheorem11.lean",
+        "PaperGeneralEnergyMain.lean",
+        "PaperGeneralEnergyExtraction.lean",
+        "PaperGeneralEnergyAtoms.lean",
+        "PaperGeneralEnergyPathHelpers.lean",
+        "PaperGreenRates.lean",
+        "PaperGreenEuler.lean",
+        "ArxivEnergy.lean",
+        "ArxivAtomicLimit.lean",
+        "ArxivConcentration.lean",
+        "GeneralEnergyMainOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Concentration.theorem_1_1",
+        "PlanarArxiv.GreenOperator.proposition_2_4",
+        "PlanarArxiv.least_energy_deficit_C4",
+        "PlanarArxiv.peak_count_of_atomic_limit",
+        "PlanarArxiv.BoundedEnergyConcentration"
+      ]
+    },
+    {
+      "number": "1.2",
+      "kind": "remark",
+      "labels": [
+        "rem:intro-single-peak-profile"
+      ],
+      "start": 175,
+      "end": 191,
+      "status": "不计入命题数",
+      "scope_zh": "原文评注，原句保存在此表中。",
+      "lean_files": [],
+      "selected_declarations": []
+    },
+    {
+      "number": "1.3",
+      "kind": "theorem",
+      "labels": [
+        "thm:construction"
+      ],
+      "start": 266,
+      "end": 308,
+      "status": "原假设下完整",
+      "scope_zh": "原C²,α连通域、紧指数比区间、非退化临界配置：真实正解族与一致收敛中心，精确双尺度恒等式、粗尺度和振幅、内C² O(1/p)剖面、闭域外C¹ Green极限、双能量测度和交叉总能量全部成立。对任意预给合法固定标峰半径，同一族真实最大值具有原−log p/q、−log p/p及O(1/p)余项。另含孤立非零局部度版本。",
+      "lean_files": [
+        "PaperConstructionPrescribedFinal.lean",
+        "PaperConstructionSelectedPrescribedPeaks.lean",
+        "PaperCorollary49.lean",
+        "ConstructionOriginalQuantifiers.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.original_nondegenerate_construction_prescribed_peaks",
+        "PlanarArxiv.Construction.original_degree_construction_prescribed_peaks"
+      ]
+    },
+    {
+      "number": "1.4",
+      "kind": "theorem",
+      "labels": [
+        "thm:main-properties"
+      ],
+      "start": 342,
+      "end": 362,
+      "status": "原假设下完整",
+      "scope_zh": "同一1.3实际构造族、中心、校正和乘子：原非退化、c/p²正解唯一、+4π(1+κ⁻¹)H*逆S*/p中心与两分量峰首项及O(p⁻²)余项、单核指数位移；同一固定球最大点同时满足原leadinglog高度和位移。全部参数阈值先于p、κ，原C²,α域。17模块88声明。",
+      "lean_files": [
+        "PaperMainPropertiesJointCircle.lean",
+        "PaperMainPropertiesJointRefined.lean",
+        "PaperMainPropertiesJointFamily.lean",
+        "PaperMainPropertiesJointZeros.lean",
+        "PaperMainPropertiesJointSelection.lean",
+        "PaperMainPropertiesJointChosen.lean",
+        "PaperMainPropertiesChosenPolynomial.lean",
+        "PaperMainPropertiesChosenPeaks.lean",
+        "PaperMainPropertiesLocationRates.lean",
+        "PaperMainPropertiesOrderedPeaks.lean",
+        "PaperMainPropertiesReducedFamily.lean",
+        "PaperMainPropertiesSharedConstruction.lean",
+        "PaperMainPropertiesFixedPeaks.lean",
+        "PaperMainPropertiesChosenNondegenerate.lean",
+        "PaperMainPropertiesStatement.lean",
+        "PaperMainPropertiesOriginalStatement.lean",
+        "PaperMainPropertiesSameConstruction.lean",
+        "MainPropertiesOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.original_main_properties_same_construction"
+      ]
+    },
+    {
+      "number": "1.5",
+      "kind": "theorem",
+      "labels": [
+        "thm:multicore-identification"
+      ],
+      "start": 380,
+      "end": 414,
+      "status": "原假设下完整",
+      "scope_zh": "任意子列有进一步子列，双分量能量测度集中于同一非空有限临界构形，归一化能量具有 −2log(P)/P 修正。对每个给定排序，显式构造固定邻域及真实分支族，约化中心趋于极限构形并由两分量唯一确定；非退化时最终属于指定分支。",
+      "lean_files": [
+        "PaperTheorem15.lean",
+        "PaperIdentificationConcreteFamily.lean",
+        "PaperIdentificationNeighborhoodFamily.lean",
+        "PaperIdentificationEnergyOriginal.lean",
+        "PaperIdentificationAmplitudeProduct.lean",
+        "PaperIdentificationEnergyCorrection.lean",
+        "PaperIdentificationQuantizedEnergyCorrection.lean",
+        "PaperIdentificationCellStateCurve.lean",
+        "PaperIdentificationCellStateLipschitz.lean",
+        "PaperIdentificationRegularCoefficients.lean",
+        "PaperIdentificationInteractionCoefficients.lean",
+        "PaperIdentificationCoreGreenSplit.lean",
+        "PaperIdentificationSelfCoefficients.lean",
+        "PaperIdentificationMatchingResidualAlgebra.lean",
+        "PaperIdentificationNormalizedGreenRow.lean",
+        "PaperIdentificationExponentialAlgebra.lean",
+        "PaperIdentificationCoefficientAccuracy.lean",
+        "PaperIdentificationExteriorAccuracy.lean",
+        "PaperIdentificationFiniteRowAccuracy.lean",
+        "PaperIdentificationActualMatchingResidual.lean",
+        "PaperIdentificationRadialCoefficientBounds.lean",
+        "PaperIdentificationMassCoordinateLipschitz.lean",
+        "PaperIdentificationParameterBootstrap.lean",
+        "PaperIdentificationMassScaleRows.lean",
+        "PaperIdentificationShootingLipschitz.lean",
+        "PaperIdentificationMatchingWindow.lean",
+        "PaperIdentificationActualMatchingState.lean",
+        "PaperIdentificationPhysicalMoments.lean",
+        "PaperIdentificationCoreTestEstimate.lean",
+        "PaperIdentificationKernelCoreTests.lean",
+        "PaperIdentificationActualCoreEnvelope.lean",
+        "PaperIdentificationAllSourceError.lean",
+        "PaperIdentificationPhysicalTestEstimate.lean",
+        "PaperIdentificationActualRegularMoments.lean",
+        "PaperIdentificationActualInteractionMoments.lean",
+        "PaperIdentificationSingularMomentAlgebra.lean",
+        "PaperIdentificationExteriorSources.lean",
+        "PaperIdentificationGreenCorePartition.lean",
+        "PaperIdentificationActualSingularMoments.lean",
+        "PaperIdentificationScalarBounds.lean",
+        "PaperIdentificationRestrictedGreen.lean",
+        "PaperIdentificationExteriorPotential.lean",
+        "PaperIdentificationPhysicalMasses.lean",
+        "PaperIdentificationAnnularRegular.lean",
+        "PaperIdentificationActualRadialError.lean",
+        "PaperIdentificationEnergyRadialError.lean",
+        "PaperIdentificationLogSourceNorm.lean",
+        "PaperIdentificationSourceErrorEnvelope.lean",
+        "PaperIdentificationSourceErrorNorm.lean",
+        "PaperIdentificationActualSourceError.lean",
+        "PaperIdentificationExponentialScale.lean",
+        "PaperIdentificationSourceMoments.lean",
+        "PaperIdentificationActualSourceMoments.lean",
+        "PaperIdentificationRegularGradient.lean",
+        "PaperIdentificationPotentialEnvelope.lean",
+        "PaperIdentificationTailEnvelope.lean",
+        "PaperIdentificationSmallCenterSource.lean",
+        "PaperIdentificationRegularIntegral.lean",
+        "PaperIdentificationFarPotential.lean",
+        "PaperIdentificationCenteredCutoff.lean",
+        "PaperIdentificationEntirePotential.lean",
+        "PaperIdentificationRadialPotential.lean",
+        "PaperIdentificationGreenDecomposition.lean",
+        "PaperIdentificationAnnularSource.lean",
+        "PaperIdentificationSourceMeasurability.lean",
+        "PaperIdentificationActualTail.lean",
+        "PaperIdentificationFarSource.lean",
+        "PaperIdentificationPhysicalError.lean",
+        "PaperIdentificationTruncatedPotential.lean",
+        "PaperIdentificationNormalizedCore.lean",
+        "PaperIdentificationSourcePotential.lean",
+        "PaperIdentificationIntegralExtension.lean",
+        "PaperIdentificationNormalizedCutoff.lean",
+        "PaperIdentificationCoreSource.lean",
+        "PaperIdentificationActualPhysical.lean",
+        "PaperIdentificationPowerPotential.lean",
+        "PaperIdentificationRadialIntegralSystem.lean",
+        "PaperIdentificationEventualInverse.lean",
+        "PaperIdentificationSubtractedEstimate.lean",
+        "PaperIdentificationActualIntegralSystem.lean",
+        "PaperIdentificationActualInverse.lean",
+        "PaperIdentificationFiniteEnumeration.lean",
+        "PaperIdentificationPerturbedInverse.lean",
+        "PaperIdentificationEnumeratedSystem.lean",
+        "PaperIdentificationMatchingInverse.lean",
+        "PaperIdentificationFiniteVectorBounds.lean",
+        "PaperIdentificationMatchingDistance.lean",
+        "PaperIdentificationEnumeratedBounds.lean",
+        "PaperIdentificationBackgroundState.lean",
+        "PaperIdentificationActualBackgroundDistance.lean",
+        "PaperIdentificationNegativeLog.lean",
+        "PaperIdentificationScaledGreenNorm.lean",
+        "PaperIdentificationGreenAffine.lean",
+        "PaperIdentificationProjectionContraction.lean",
+        "PaperIdentificationActualCells.lean",
+        "PaperIdentificationPhysicalSourceError.lean",
+        "PaperIdentificationGreenSourceAlgebra.lean",
+        "PaperIdentificationCoreProjectionBound.lean",
+        "PaperIdentificationActualProjectionError.lean",
+        "PaperIdentificationBackgroundGreen.lean",
+        "PaperIdentificationUniformExpSum.lean",
+        "PaperIdentificationCoreAssembly.lean",
+        "PaperIdentificationFiniteProjectionAssembly.lean",
+        "PaperIdentificationProjectionSumError.lean",
+        "PaperIdentificationProjectedStateLipschitz.lean",
+        "PaperIdentificationBackgroundProjectionDistance.lean",
+        "PaperIdentificationBackgroundSequenceDistance.lean",
+        "PaperIdentificationClosedBackgroundDistance.lean",
+        "PaperIdentificationParameterMargins.lean",
+        "PaperIdentificationPolynomialTube.lean",
+        "PaperIdentificationTubeTransfer.lean",
+        "PaperIdentificationQuantizedFamily.lean",
+        "PaperIdentificationSolutionClosedPair.lean",
+        "PaperIdentificationOrderedTubeTransfer.lean",
+        "PaperIdentificationPeakConfiguration.lean",
+        "PaperIdentificationQuantizedCenters.lean",
+        "PaperIdentificationOrderedEnumeration.lean",
+        "PaperIdentificationSelectedQuantized.lean",
+        "PaperIdentificationSelectedOriginal.lean",
+        "PaperIdentificationQuantizedSubsequence.lean",
+        "PaperIdentificationMeanSlope.lean",
+        "PaperIdentificationCoefficientDecay.lean",
+        "PaperIdentificationCoefficientLimit.lean",
+        "PaperIdentificationFixedRatioEntry.lean",
+        "PaperIdentificationRadialSlope.lean",
+        "PaperIdentificationActualCoefficients.lean",
+        "PaperIdentificationActualCoefficientLimits.lean",
+        "PaperIdentificationActualCoefficientDecay.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Multicore.theorem_1_5_original",
+        "PlanarArxiv.Multicore.theorem_1_5_nondegenerate",
+        "PlanarArxiv.Multicore.QuantizedFiniteCores.log_energy_correction_original",
+        "PlanarArxiv.Multicore.uniform_matched_cell_state_lipschitz"
+      ]
+    },
+    {
+      "number": "1.6",
+      "kind": "corollary",
+      "labels": [
+        "cor:branch-separation"
+      ],
+      "start": 441,
+      "end": 460,
+      "status": "原假设下完整",
+      "scope_zh": "原假设下，单分量距离小于规定阈值给出严格隔离。对每项不同的有界能量序列，两分量峰高差分别趋近随指数比变化的 A 和 B。",
+      "lean_files": [
+        "PaperBranchSeparationOriginal.lean",
+        "PaperBranchComponentSeparation.lean",
+        "PaperBranchPeakPattern.lean",
+        "PaperBranchAtomicPeaks.lean",
+        "PaperBranchSelectedExterior.lean",
+        "PaperBranchFixedPeaks.lean",
+        "PaperBranchSelectedPeaks.lean",
+        "PaperBranchSequenceIdentification.lean",
+        "PaperBranchUniformIsolation.lean",
+        "PaperBranchVaryingRatio.lean",
+        "PaperBranchActualFamily.lean",
+        "PaperBranchSelectedIsolation.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.BranchSeparation.SelectedPhysicalBranch.uniform_isolation",
+        "PlanarArxiv.BranchSeparation.SelectedPhysicalBranch.bounded_energy_distances",
+        "PlanarArxiv.BranchSeparation.SelectedPhysicalBranch.isolation_of_identification",
+        "PlanarArxiv.BranchSeparation.SelectedPhysicalBranch.distances_of_identification"
+      ]
+    },
+    {
+      "number": "1.7",
+      "kind": "corollary",
+      "labels": [
+        "thm:groundstate-branches-main"
+      ],
+      "start": 471,
+      "end": 483,
+      "status": "原假设下完整",
+      "scope_zh": "在 Robin 全局极小点均非退化的原条件下，正最小能量解恰为有限分支中能量最小者。每个解非退化，相对 Morse 指标一；唯一极小点给出解唯一性。",
+      "lean_files": [
+        "PaperGroundBranchOriginal.lean",
+        "PaperRobinBoundaryBarrier.lean",
+        "PaperRobinCompactMinima.lean",
+        "PaperLeastBranchSingleCritical.lean",
+        "PaperLeastBranchSelection.lean",
+        "PaperGroundBranchPathSelection.lean",
+        "PaperGroundBranchUniformClassification.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.GroundStateBranches.ground_state_branch_classification",
+        "PlanarArxiv.Perron.finite_nondegenerate_robin_minima",
+        "PlanarArxiv.GroundStateBranches.uniform_ground_state_classification"
+      ]
+    },
+    {
+      "number": "1.8",
+      "kind": "theorem",
+      "labels": [
+        "thm:relative-index-main"
+      ],
+      "start": 517,
+      "end": 530,
+      "status": "原假设下完整",
+      "scope_zh": "两款均已通过。对 p,q≥2 的正最小能量解，Schur 负指标为一，非退化时相对指标一。对原紧比值区间的构造分支，任意完整能量基的实际 Galerkin Hessian 最终负指标为 n+N+n₋(D²Φ)。",
+      "lean_files": [
+        "PaperMorseSelectedRelativeTransport.lean",
+        "PaperMorseConstructedOriginal.lean",
+        "PaperMorseNativeIndex.lean",
+        "PaperMorseCoreGradientTest.lean",
+        "PaperMorseScaledCorrectionGradient.lean",
+        "PaperMorseTranslationInertia.lean",
+        "PaperMorseTranslationMoments.lean",
+        "PaperMorseTranslationGram.lean",
+        "PaperMorseRescaledSpatialDerivative.lean",
+        "PaperMorseTangentTransport.lean",
+        "PaperMorseLocalizedGradient.lean",
+        "PaperMorseTangentCoreLimit.lean",
+        "PaperMorseTangentWeightedMoment.lean",
+        "PaperMorseMultiplierLimit.lean",
+        "PaperMorseForceHessianLimit.lean",
+        "PaperMorsePhysicalMultiplierLimit.lean",
+        "PaperMorseSameWitnessPairing.lean",
+        "PaperMorseSelectedTangentFamily.lean",
+        "PaperMorseSelectedTangentProfile.lean",
+        "PaperMorseSelectedPhysicalMoments.lean",
+        "PaperMorseConfigurationCoordinates.lean",
+        "PaperMorseSelectedPhysicalShift.lean",
+        "PaperMorseSelectedHessianCap.lean",
+        "PaperMorseSelectedIndexUpper.lean",
+        "PaperMorseMeanTangentEnergy.lean",
+        "PaperMorseNegativeGramLimit.lean",
+        "PaperMorseCoordinateInertia.lean",
+        "PaperMorseNativeHessianCount.lean",
+        "PaperMorseScalarTangentBounds.lean",
+        "PaperMorseOrdinaryMomentError.lean",
+        "PaperMorseScalePairings.lean",
+        "PaperMorseTranslationFlux.lean",
+        "PaperMorsePhysicalTranslationFlux.lean",
+        "PaperMorseTangentTesting.lean",
+        "PaperMorsePhysicalTangentTesting.lean",
+        "PaperMorseForceSpatialJet.lean",
+        "PaperMorseForceGramFactor.lean",
+        "PaperMorseForceGramContinuity.lean",
+        "PaperMorseVanishingProduct.lean",
+        "PaperMorseForceGramDerivative.lean",
+        "PaperMorseSharpSourceEnvelope.lean",
+        "PaperMorseMovingCoreTest.lean",
+        "PaperMorseOneModeZeroMass.lean",
+        "PaperMorseOneSourceWeak.lean",
+        "PaperMorseOneOuter.lean",
+        "PaperMorseOneDilationMass.lean",
+        "PaperMorsePhysicalCoreTest.lean",
+        "PaperMorseScaleRate.lean",
+        "PaperMorseMatchedSpectralIdentity.lean",
+        "PaperMorseDilationPairing.lean",
+        "PaperMorseDilationSide.lean",
+        "PaperMorseFiniteProfileJets.lean",
+        "PaperMorseMatchedDilationLimit.lean",
+        "PaperMorseCoreEventualMass.lean",
+        "PaperMorseCorePointwiseMass.lean",
+        "PaperMorseMatchedBoundaryDecay.lean",
+        "PaperMorseScalarCellError.lean",
+        "PaperMorseMatchedContinuous.lean",
+        "PaperMorseCorePerturbation.lean",
+        "PaperMorseActualDilationPairing.lean",
+        "PaperMorseActualDilationError.lean",
+        "PaperMorseActualNoDilation.lean",
+        "PaperMorseTranslationGramCount.lean",
+        "PaperMorseActualTranslationCount.lean",
+        "PaperMorseOneFamilyBlowup.lean",
+        "PaperMorseOneParameterCount.lean",
+        "PaperMorseAmplitudeUpper.lean",
+        "PaperMorseFiniteThreshold.lean",
+        "PaperMorseActualThresholdModes.lean",
+        "PaperMorseDiskMassCoefficient.lean",
+        "PaperMorseSharpLogMass.lean",
+        "PaperMorseBubbleLogMoment.lean",
+        "PaperMorseActualKernelLogMass.lean",
+        "PaperMorseAmplitudeExact.lean",
+        "PaperMorseActualDilationMass.lean",
+        "PaperMorseWeightedMass.lean",
+        "PaperMorseWeightedPerturbation.lean",
+        "PaperMorseWeightedOrthogonality.lean",
+        "PaperMorseSharpWeightedMass.lean",
+        "PaperMorseBubbleMass.lean",
+        "PaperMorseConstantCoreCount.lean",
+        "PaperMorseActualScalarCapture.lean",
+        "PaperMorseZeroFamilyBlowup.lean",
+        "PaperMorseZeroParameterCount.lean",
+        "PaperMorsePolynomialTesting.lean",
+        "PaperSphereStereoLift.lean",
+        "PaperMorseSphereEigenfunction.lean",
+        "PaperMorseLiouvilleSpectrum.lean",
+        "PaperMorseSpectralCoreCapture.lean",
+        "PaperMorseActualSpectralBarrier.lean",
+        "PaperMorseCommonSpectralBlowup.lean",
+        "PaperMorseScalarBarrierIdentity.lean",
+        "PaperMorseActualCommonSpectrum.lean",
+        "PaperMorseCoreMass.lean",
+        "PaperMorseSharpPotentialMass.lean",
+        "PaperMorseProjectedCoreMass.lean",
+        "PaperMorseSelectedCoefficient.lean",
+        "PaperSpherePolynomial.lean",
+        "PaperSphereHilbert.lean",
+        "PaperSpherePolynomialEnergy.lean",
+        "PaperSphereWeakSpectrum.lean",
+        "PaperSphereWeakEnergy.lean",
+        "PaperSphereH1Index.lean",
+        "PaperMorseLocalSpectralBlowup.lean",
+        "PaperMorseActualSpectralBlowup.lean",
+        "PaperSphereInvariantMeasure.lean",
+        "PaperSphereStereoCoordinates.lean",
+        "PaperSphereStereoLaplacian.lean",
+        "PaperSphereStereoMetric.lean",
+        "PaperMorseBoundedSourceMass.lean",
+        "PaperSphereStereoPolynomial.lean",
+        "PaperMorseScaledCutoff.lean",
+        "PaperSphereStereoDecay.lean",
+        "PaperMorseCutoffDecayIntegral.lean",
+        "PaperMorseCutoffExhaustion.lean",
+        "PaperMorseDecayingTest.lean",
+        "PaperSphereStereoIntegrability.lean",
+        "PaperSphereStereoInvariance.lean",
+        "PaperMorsePlaneSourceMass.lean",
+        "PaperSphereStereoMeasure.lean",
+        "PaperMorseCoreGramCoordinates.lean",
+        "PaperMorseSpectralAssembly.lean",
+        "PaperMorseIndexTransport.lean",
+        "PaperMorseOneParameterWitness.lean",
+        "PaperMorseBoundedParameter.lean",
+        "PaperMorseBoundedModeCount.lean",
+        "PaperMorseFiniteModePartition.lean",
+        "PaperMorseTotalUpper.lean",
+        "PaperMorseBoundedWitness.lean",
+        "PaperMorseAmplitudeGram.lean",
+        "PaperMorseBlockGram.lean",
+        "PaperMorseTangentMomentLimit.lean",
+        "PaperMorseActualValueBound.lean",
+        "PaperMorseConcentratedAmplitudeGram.lean",
+        "PaperMorseTangentGramLimit.lean",
+        "PaperMorseMultiplierSmall.lean",
+        "PaperMorseTangentCross.lean",
+        "PaperMorseTangentAmplitudeCross.lean",
+        "PaperMorseNegativeCoordinateTests.lean",
+        "PaperMorseSelectedAmplitudeGram.lean",
+        "PaperMorseSelectedIndexLower.lean",
+        "PaperGroundStatePositiveBlock.lean",
+        "PaperGroundStateSchurAuxiliary.lean",
+        "PaperGroundStateSchurFactor.lean",
+        "PaperGroundStateBirmanSchwinger.lean",
+        "PaperGroundStateQuotient.lean",
+        "PaperGroundStateActualStability.lean",
+        "PaperGroundStateGreenIdentification.lean",
+        "PaperGroundStateL2Multiplier.lean",
+        "PaperGroundStateWeightedDensity.lean",
+        "PaperGroundStateHyperplaneDensity.lean",
+        "PaperGroundStateTwoFactors.lean",
+        "PaperGroundStatePowerFactors.lean",
+        "PaperGroundStateWeightedNorms.lean",
+        "PaperGroundStateWeightedSystem.lean",
+        "PaperGroundStateDirectionContraction.lean",
+        "PaperGroundStateExpandingDirection.lean",
+        "PaperCompactSquareRoot.lean",
+        "PaperGroundStateEnergyCompact.lean",
+        "PaperGroundStateEnergyFaithful.lean",
+        "PaperGroundStatePhysicalOperators.lean",
+        "PaperGroundStateClassicalKernel.lean",
+        "PaperGroundStateSchurKernel.lean",
+        "PaperGroundStateRelativeIndex.lean",
+        "PaperTheorem18GroundState.lean",
+        "PaperGroundStateSchurPhysicalForm.lean",
+        "PaperGroundStateShiftedInverse.lean",
+        "PaperGroundStatePhysicalConclusion.lean",
+        "PaperGroundStateEnergy.lean",
+        "PaperGroundStateEnergyPoisson.lean",
+        "PaperGroundStateEnergyInverse.lean",
+        "PaperGroundStateSecondVariation.lean",
+        "PaperGroundStateIntegralVariation.lean",
+        "PaperGroundStateScalarPower.lean",
+        "PaperGroundStateAffineIntegral.lean",
+        "PaperGroundStatePowerVariation.lean",
+        "PaperGroundStateWeightedVariation.lean",
+        "PaperGroundStateMinimizerStability.lean",
+        "PaperMorsePathConstancy.lean",
+        "PaperMorseSymmetricReduction.lean",
+        "PaperMorseCoefficientContinuity.lean",
+        "PaperMorseActualPath.lean",
+        "PaperMorsePositivePairPath.lean",
+        "PaperMorseConstructedPath.lean",
+        "PaperMorseCutoffIdentity.lean",
+        "PaperMorseFiniteDirections.lean",
+        "PaperMorseDisjointCutoffs.lean",
+        "PaperMorseCoreCutoffs.lean",
+        "PaperMorseCutoffLimits.lean",
+        "PaperMorseMulticoreLower.lean",
+        "PaperMorseSelectedOuter.lean",
+        "PaperMorseSelectedLower.lean",
+        "PaperMorseActualRelativeIndex.lean",
+        "PaperMorseSelectedLowerUniform.lean",
+        "PaperMorseScalarEigenfunction.lean",
+        "PaperMorseCutoffRayleigh.lean",
+        "PaperMorseAmplitudeSeparation.lean",
+        "PaperMorseMulticoreSpectrum.lean",
+        "PaperMorseScalarSpectrum.lean",
+        "PaperMorseScalarForcedForm.lean",
+        "PaperMorseEigenfunctionNormalization.lean",
+        "PaperMorsePhysicalBlowup.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.BranchSeparation.constructed_relative_morse_index",
+        "PlanarArxiv.BranchSeparation.configurationMorseIndex_eq_native",
+        "PlanarArxiv.Construction.SelectedInnerScale.scalar_spatial_derivative_limit",
+        "PlanarArxiv.Construction.actual_multiplier_derivative_limit",
+        "PlanarArxiv.BranchSeparation.SelectedPhysicalBranch.scalar_index_upper",
+        "PlanarArxiv.MorseDirections.rescale_physical_pairings",
+        "PlanarArxiv.GroundStateEnergy.physical_eigenvector_translation_flux",
+        "PlanarArxiv.GroundStateEnergy.actual_center_tangent_spectral_pairing",
+        "PlanarArxiv.Construction.actual_force_gram_derivative",
+        "PlanarArxiv.GroundStateEnergy.actual_least_energy_relative_index"
+      ]
+    },
+    {
+      "number": "2.1",
+      "kind": "lemma",
+      "labels": [
+        "lem:pde-peak-comparison"
+      ],
+      "start": 579,
+      "end": 605,
+      "status": "原假设下完整",
+      "scope_zh": "证明逐点夹估、峰值不等式、任意指数顺序的对数平衡及扭转函数下界。范围为论文的平面问题。",
+      "lean_files": [
+        "PeakLemma.lean"
+      ],
+      "selected_declarations": [
+        "PlanarPDE.Solution.pointwise_and_maximum_value_comparisons",
+        "PlanarPDE.Solution.arbitrary_exponent_and_torsion_comparisons"
+      ]
+    },
+    {
+      "number": "2.2",
+      "kind": "proposition",
+      "labels": [
+        "prop:pde-energy-maximum-growth"
+      ],
+      "start": 654,
+      "end": 674,
+      "status": "原假设下完整",
+      "scope_zh": "正超水平集截断给出实际交叉能量恒等式；对数势比较、峰值上界和三条序列推论均已在有界开域上证明。",
+      "lean_files": [
+        "PaperLevelTest.lean",
+        "PaperClassicalEnergy.lean",
+        "PaperGrowth.lean",
+        "PaperPeakBarrier.lean",
+        "PaperProposition22.lean",
+        "PDEEnergyOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Growth.proposition_2_2",
+        "PlanarArxiv.LevelTest.solution_energy"
+      ]
+    },
+    {
+      "number": "2.3",
+      "kind": "lemma",
+      "labels": [
+        "lem:green-quotient-quantitative"
+      ],
+      "start": 755,
+      "end": 764,
+      "status": "原假设下完整",
+      "scope_zh": "原 C² 域的 Dirichlet Green 积分算子作用于全部有符号 Lʳ 源。单射性来自分布 Poisson 方程。归一化球源、精确 Gamma 估计给出原变分商的双侧界、统一对数误差及无比值限制的路径极限。",
+      "lean_files": [
+        "PaperGreenBounds.lean",
+        "PaperGreenOperator.lean",
+        "PaperGreenTesting.lean",
+        "PaperGreenTrial.lean",
+        "PaperGreenDistribution.lean",
+        "PaperGreenLp.lean",
+        "PaperQuotient.lean",
+        "GreenQuotientOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.GreenOperator.lemma_2_3",
+        "PlanarArxiv.GreenOperator.operator_injective",
+        "PlanarArxiv.GreenOperator.distribution",
+        "PlanarArxiv.GreenOperator.potential_ball_lower",
+        "PlanarArxiv.GreenBounds.two_sided",
+        "PlanarArxiv.GreenBounds.nonneg"
+      ]
+    },
+    {
+      "number": "2.4",
+      "kind": "proposition",
+      "labels": [
+        "prop:least-energy-all-exponents"
+      ],
+      "start": 836,
+      "end": 841,
+      "status": "原假设下完整",
+      "scope_zh": "任意有界连通 C² 域，所有 p,q≥2：最小能量由正经典解达到，所有极小解能量均为 S^d，mE_min 统一有界。m 充分大时，8πe−P E_min 具有 (log m)/m 阶的正双边界，无指数比限制。",
+      "lean_files": [
+        "PaperGreenRates.lean",
+        "PaperGreenEuler.lean",
+        "PaperGreenReciprocity.lean",
+        "PaperGreenInterior.lean",
+        "PaperGreenEnergy.lean",
+        "PaperGreenAttainment.lean",
+        "PaperGreenRepresentation.lean",
+        "PaperGreenCompact.lean",
+        "PaperGreenSections.lean",
+        "ArxivEnergy.lean",
+        "LeastEnergyOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.GreenOperator.proposition_2_4",
+        "PlanarArxiv.GreenOperator.least_energy_attained",
+        "PlanarArxiv.GreenOperator.reciprocity",
+        "PlanarArxiv.GreenOperator.positive_solution_energy_lower",
+        "PlanarArxiv.GreenOperator.classical_representation",
+        "PlanarArxiv.GreenOperator.nonnegative_minimizer",
+        "PlanarArxiv.GreenOperator.continuous_zero_boundary",
+        "PlanarArxiv.GreenOperator.compact_operator",
+        "PlanarArxiv.GreenOperator.row_continuous",
+        "PlanarArxiv.least_energy_deficit_C4",
+        "PlanarPDE.LeastEnergy.original_least_energy_all_exponents"
+      ]
+    },
+    {
+      "number": "2.5",
+      "kind": "lemma",
+      "labels": [
+        "lem:normalized-powers-boundary-tightness"
+      ],
+      "start": 882,
+      "end": 899,
+      "status": "原假设下完整",
+      "scope_zh": "在原文的 C² 图边界条件下证明两个分量的幂密度边界估计，以及归一化测度的边界结论。",
+      "lean_files": [
+        "NormalizedBoundaryOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarPDE.NormalizedBoundary.original_normalized_powers_boundary_tightness"
+      ]
+    },
+    {
+      "number": "2.6",
+      "kind": "proposition",
+      "labels": [
+        "prop:common-concentration-all-paths"
+      ],
+      "start": 931,
+      "end": 946,
+      "status": "原假设下完整",
+      "scope_zh": "任意指数路径、任意子列均可进一步抽取，使两种未归一化能量测度在域决定的内部紧集上具有共同有限互异原子支撑。两套权重分别至少8πe，各自总和为L，点数不超过floor(L/(8πe))；原C²边界假设。 对一般有界开域、一般能量及每对可测分割区域，已证归一化源的尖锐局部 Young 估计及统一远场余项。 任意子列上可同时抽取两种闭域概率弱极限与能量极限，L≥8πe。",
+      "lean_files": [
+        "PaperEnergyExtraction.lean",
+        "PaperConcentrationLocal.lean",
+        "PaperCommonConcentration.lean",
+        "PaperConcentrationMeasures.lean",
+        "PaperAtomicSupport.lean",
+        "PaperConcentrationSupport.lean",
+        "PaperConcentrationDecay.lean",
+        "PaperConcentrationThreshold.lean",
+        "PaperConcentrationNorms.lean",
+        "ArxivAtomicLimit.lean",
+        "CommonConcentrationOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Concentration.common_weak_subsequence",
+        "PlanarArxiv.Concentration.actual_normalized_local_estimates",
+        "PlanarArxiv.Concentration.proposition_2_6",
+        "PlanarArxiv.Concentration.AtomicEnergyData"
+      ]
+    },
+    {
+      "number": "2.7",
+      "kind": "lemma",
+      "labels": [
+        "lem:local-green-smallness"
+      ],
+      "start": 984,
+      "end": 997,
+      "status": "原假设下完整",
+      "scope_zh": "原文严格limsup小能量条件推出局部sup(u+v)≤K/min(p,q)，并证明交换版本。阈值仅依赖域和指数比上界；K仅依赖域、能量上界和半径，对指数路径、解及中心统一，包括接触边界的球。",
+      "lean_files": [
+        "PaperLocalGreenSmallness.lean",
+        "PaperSourceMassBound.lean",
+        "PaperLocalSmallnessScalar.lean",
+        "PaperLocalPotential.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Regularity.lemma_2_7",
+        "PlanarArxiv.Regularity.lemma_2_7_swapped"
+      ]
+    },
+    {
+      "number": "2.8",
+      "kind": "proposition",
+      "labels": [
+        "prop:all-path-source-robin"
+      ],
+      "start": 1013,
+      "end": 1037,
+      "status": "原假设下完整",
+      "scope_zh": "原C²域、任意指数路径和任意预给子列：同一进一步子列上的原能量原子保留，逐点thetaU=thetaV；两套实际源测度弱收敛到同一有限支撑且所有源质量严格正。两实际缩放Green场在闭域去原子集C¹_loc收敛，含真正边界点；逐原子gamma*eta=8πtheta及原文观察变量梯度的加权Robin平衡。全部原始假设、源与场方向、量词、常数已独立审查并经内核重放。",
+      "lean_files": [
+        "PaperSourceRobinExtraction.lean",
+        "PaperProposition28.lean",
+        "PaperActualMassProduct.lean",
+        "PaperActualRobinBalance.lean",
+        "PaperRadialFluxConvergence.lean",
+        "PaperScalarPoleMass.lean",
+        "PaperGreenPairClosedC1.lean",
+        "PaperFiniteMeasureContinuitySet.lean",
+        "PaperAtomicBallLimit.lean",
+        "PaperPowerBallLimit.lean",
+        "PaperLocalEnergyFlux.lean",
+        "PaperScaledEnergyFlux.lean",
+        "PaperAtomicCircleBounds.lean",
+        "PaperActualCircleBounds.lean",
+        "PaperAtomicEnergyEquality.lean",
+        "PaperClassicalH01.lean",
+        "PaperC2ClosedRegularity.lean",
+        "PaperC2ConvexChart.lean",
+        "PaperC2ClosedLimit.lean",
+        "PaperC2GradientApproximation.lean",
+        "PaperGreenClosedC1.lean",
+        "PaperEnergyCutoff.lean",
+        "PaperGreenPairValues.lean",
+        "PaperInteriorGradientDecay.lean",
+        "PaperInteriorGreenHarmonic.lean",
+        "PaperGreenResidualGradient.lean",
+        "PaperGreenPairInterior.lean",
+        "PaperGreenClosureRegular.lean",
+        "PaperGreenPairClosureGradient.lean",
+        "PaperClosureGradientDecay.lean",
+        "PaperGreenCutoffSplit.lean",
+        "PaperClassicalGreenIdentity.lean",
+        "PaperFullGreenValues.lean",
+        "PaperGreenRemainder.lean",
+        "PaperClosureGreenConvergence.lean",
+        "PaperClosureGreenKernel.lean",
+        "PaperAtomicGreenConvergence.lean",
+        "PaperFiniteKernelConvergence.lean",
+        "PaperInteriorGreenKernels.lean",
+        "PaperGreenDifferentiation.lean",
+        "PaperSourceIntegrals.lean",
+        "PaperCompactSourceDecay.lean",
+        "PaperSourceExtraction.lean",
+        "PaperSourceSupport.lean",
+        "PaperSourceVanishing.lean",
+        "PaperFiniteLocalSmallness.lean",
+        "PaperSourceCompactness.lean",
+        "PaperOrderedSmallness.lean",
+        "ArxivConcentration.lean",
+        "AllPathSourceRobinGivenPath.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Concentration.original_energy_source_robin_extraction",
+        "PlanarArxiv.Concentration.proposition_2_8",
+        "PlanarArxiv.Concentration.SourceRobinConclusion",
+        "PlanarArxiv.Concentration.actual_atomic_energy_equality",
+        "PlanarArxiv.BoundaryRegularity.solution_closed_C1",
+        "PlanarArxiv.Concentration.actual_green_pair_closed_C1",
+        "PlanarArxiv.Concentration.actual_green_pair_C0",
+        "PlanarArxiv.Concentration.actual_green_pair_closure_gradient",
+        "PlanarArxiv.GreenOperator.solution_green_identity",
+        "PlanarArxiv.Concentration.actual_full_green_values",
+        "PlanarArxiv.GreenOperator.uniformly_small_source_potentials",
+        "PlanarArxiv.Concentration.actual_cutoff_green_C0_closure",
+        "PlanarArxiv.Concentration.closure_cutoff_green_weak_uniform",
+        "PlanarArxiv.Concentration.actual_cutoff_green_C1",
+        "PlanarArxiv.Concentration.cutoff_green_integrals_C1_uniform",
+        "PlanarArxiv.Concentration.scaled_domain_power_integral",
+        "PlanarArxiv.Concentration.compact_sources_vanish",
+        "PlanarArxiv.Concentration.source_extraction_over_energy_data",
+        "PlanarArxiv.Concentration.actual_source_limits_atomic"
+      ]
+    },
+    {
+      "number": "2.9",
+      "kind": "corollary",
+      "labels": [
+        "cor:all-path-own-mass-green"
+      ],
+      "start": 1084,
+      "end": 1101,
+      "status": "原假设下完整",
+      "scope_zh": "原假设下完整：PE→L<16πe给出单点浓缩和Robin临界性；任意初始子列均有同一进一步子列上的两套Lδa能量、源概率δa和自质量归一化Green闭域C¹_loc收敛。两质量商4π、8π/L及峰值积liminf≥L/(8π)沿原全序列成立。固定紧集先于序列，无有限头正指数附加要求。",
+      "lean_files": [
+        "PaperCorollary29.lean",
+        "PaperSinglePeakConclusion.lean",
+        "PaperPeakProductLiminf.lean",
+        "PaperSingleAtomNormalization.lean",
+        "PaperSingleAtomConsequences.lean",
+        "PaperSourceTotalMass.lean",
+        "PaperSingleAtomAlgebra.lean",
+        "PaperNormalizedGreenC1.lean",
+        "ArxivAtomicLimit.lean",
+        "OwnMassGreenOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Concentration.corollary_2_9",
+        "PlanarArxiv.Concentration.actual_singleton_source_product_limits",
+        "PlanarArxiv.Concentration.actual_single_atom_own_mass_normalization",
+        "PlanarArxiv.peak_count_of_atomic_limit"
+      ]
+    },
+    {
+      "number": "2.10",
+      "kind": "corollary",
+      "labels": [
+        "cor:general-domain-endpoint-source-coefficients"
+      ],
+      "start": 1111,
+      "end": 1124,
+      "status": "原假设下完整",
+      "scope_zh": "原假设下完整：q/p→∞时每个实际原子γ=8π、η=θ；最低能级L=8πe时原全序列pE→4πe、pα→4π、pβ→4πe、liminf峰值v≥e。p/q→∞的交换端点也完整覆盖，含γ=θ、η=8π及q缩放下交换质量和u峰值。仅最终最低能级结论使用PE→8πe，原子结论只需原能量有界。",
+      "lean_files": [
+        "PaperCorollary210.lean",
+        "PaperEndpointFullMass.lean",
+        "PaperEndpointExtraction.lean",
+        "PaperEndpointScalarLimits.lean",
+        "PaperEndpointSourceExchange.lean",
+        "PaperEndpointSourceCoefficients.lean",
+        "PaperEndpointPeak.lean",
+        "PaperLocalPowerSqueeze.lean",
+        "ArxivConcentration.lean",
+        "GeneralEndpointSourceOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Concentration.corollary_2_10",
+        "PlanarArxiv.Concentration.corollary_2_10_opposite",
+        "PlanarArxiv.endpoint_weights"
+      ]
+    },
+    {
+      "number": "2.11",
+      "kind": "proposition",
+      "labels": [
+        "prop:least-energy-robin-minimum"
+      ],
+      "start": 1168,
+      "end": 1179,
+      "status": "原假设下完整",
+      "scope_zh": "原有界连通C²域和给定PE→8πe能量浓缩路径：原全列64π²e(R(a)−min R)≤liminf P²(E−Emin)。Emin为真实正解能量集下确界且达到，Robin最小值由实际最小能列证明取得；给定能量点经唯一性推出同点源概率，不增加源浓缩前提。字面o(P⁻²)能量超额推出全局Robin最小性，并覆盖任意最小能列及任意预给子列。",
+      "lean_files": [
+        "PaperProposition211.lean",
+        "PaperGivenConcentration.lean",
+        "PaperLeastEnergyRobinExtraction.lean",
+        "PaperRobinMinimumAttained.lean",
+        "PaperEnergyGapTail.lean",
+        "PaperEnergyGapLiminf.lean",
+        "PaperTransportVariationalBound.lean",
+        "PaperTransportProbabilityLimit.lean",
+        "ArxivConcentration.lean",
+        "RobinMinimumOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Concentration.proposition_2_11",
+        "PlanarArxiv.Concentration.original_concentration_two_point_gap",
+        "PlanarArxiv.Concentration.original_least_energy_robin_minimum",
+        "PlanarArxiv.Concentration.least_energy_robin_minimum_subsequence",
+        "PlanarArxiv.minimum_of_vanishing_gap"
+      ]
+    },
+    {
+      "number": "2.12",
+      "kind": "proposition",
+      "labels": [
+        "prop:simply-connected-energy"
+      ],
+      "start": 1213,
+      "end": 1220,
+      "status": "原假设下完整",
+      "scope_zh": "原有界单连通C²域，全部p,q≥2：实际Riemann映射外向全纯场、Gauss/Pohozaev及双通量界给PE≤CΩ max(u)max(v)。原PDE另给无能量前提的KS峰界，故固定紧指数比区间上PE统一有界。常数先于指数和解。",
+      "lean_files": [
+        "PaperProposition212Complete.lean",
+        "PaperKSUniformPeaks.lean",
+        "PaperOutwardHolomorphicField.lean",
+        "ArxivConcentration.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.BoundaryFlux.proposition_2_12",
+        "PlanarArxiv.KS.original_comparable_peak_bound",
+        "PlanarArxiv.conformal_energy_bound"
+      ]
+    },
+    {
+      "number": "2.13",
+      "kind": "remark",
+      "labels": [
+        "rem:annulus-nonuniqueness"
+      ],
+      "start": 1249,
+      "end": 1266,
+      "status": "不计入命题数",
+      "scope_zh": "原文评注，原句保存在此表中。",
+      "lean_files": [],
+      "selected_declarations": []
+    },
+    {
+      "number": "3.1",
+      "kind": "theorem",
+      "labels": [
+        "thm:known-entire"
+      ],
+      "start": 1283,
+      "end": 1310,
+      "status": "原假设下完整",
+      "scope_zh": "有限质量整平面解的同心径向分类、规范化以及有界线性化核的对称模。",
+      "lean_files": [
+        "KnownEntireOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarPDE.KnownEntire.original_known_entire"
+      ]
+    },
+    {
+      "number": "3.2",
+      "kind": "lemma",
+      "labels": [
+        "lem:sc-ordering"
+      ],
+      "start": 1344,
+      "end": 1362,
+      "status": "原假设下完整",
+      "scope_zh": "对实际全局射击解证明严格排序、关于射击参数的导数和增长性质。",
+      "lean_files": [
+        "RadialShootingComplete.lean"
+      ],
+      "selected_declarations": [
+        "RadialShooting.global_manuscript_sc_ordering"
+      ]
+    },
+    {
+      "number": "3.3",
+      "kind": "proposition",
+      "labels": [
+        "prop:sc-interval"
+      ],
+      "start": 1388,
+      "end": 1399,
+      "status": "原假设下完整",
+      "scope_zh": "从实际径向质量刻画开区间、端点及内部质量乘积恒等式。",
+      "lean_files": [
+        "RadialFiniteMassIntervalComplete.lean"
+      ],
+      "selected_declarations": [
+        "RadialShooting.manuscript_finite_mass_interval"
+      ]
+    },
+    {
+      "number": "3.4",
+      "kind": "lemma",
+      "labels": [
+        "lem:volterra"
+      ],
+      "start": 1439,
+      "end": 1456,
+      "status": "原假设下完整",
+      "scope_zh": "给定正则解的 Volterra 对数范数先验估计、族的一致性及远场渐近；正则性按常微分方程的几乎处处表述。",
+      "lean_files": [
+        "RadialInitialValueEstimate.lean"
+      ],
+      "selected_declarations": [
+        "PlanarRadial.radial_initial_value_estimate"
+      ]
+    },
+    {
+      "number": "3.5",
+      "kind": "proposition",
+      "labels": [
+        "prop:mass-coordinate"
+      ],
+      "start": 1502,
+      "end": 1518,
+      "status": "原假设下完整",
+      "scope_zh": "将真实射击族的光滑质量坐标、逆映射及符号，与平面规范化解的唯一性合并。",
+      "lean_files": [
+        "RadialMassCoordinateComplete.lean",
+        "RadialMassCoordinatePlanar.lean"
+      ],
+      "selected_declarations": [
+        "RadialShooting.manuscript_mass_coordinate",
+        "RadialShooting.manuscript_planar_mass_coordinate"
+      ]
+    },
+    {
+      "number": "3.6",
+      "kind": "lemma",
+      "labels": [
+        "lem:finite-global"
+      ],
+      "start": 1608,
+      "end": 1622,
+      "status": "原假设下完整",
+      "scope_zh": "有限指数正部幂方程的全局正则解、唯一性、严格单调性、穿越阈值与远场行为。",
+      "lean_files": [
+        "FinitePowerGlobalComplete.lean"
+      ],
+      "selected_declarations": [
+        "RadialPower.manuscript_finite_global"
+      ]
+    },
+    {
+      "number": "3.7",
+      "kind": "lemma",
+      "labels": [
+        "lem:power-parameters"
+      ],
+      "start": 1639,
+      "end": 1653,
+      "status": "原假设下完整",
+      "scope_zh": "含零参数和正部截断点的指数幂函数混合导数估计。",
+      "lean_files": [
+        "PowerParameterComplete.lean"
+      ],
+      "selected_declarations": [
+        "RadialPower.manuscript_power_parameters",
+        "RadialPower.parameterPower_full_uniform_bound"
+      ]
+    },
+    {
+      "number": "3.8",
+      "kind": "proposition",
+      "labels": [
+        "prop:finite-expansion"
+      ],
+      "start": 1688,
+      "end": 1725,
+      "status": "原假设下完整",
+      "scope_zh": "有限指数径向解的一致展开及质量和尾部的参数估计。",
+      "lean_files": [
+        "FiniteExpansionComplete.lean"
+      ],
+      "selected_declarations": [
+        "RadialPower.finite_expansion_complete",
+        "RadialPower.finite_expansion_original_mass_margin"
+      ]
+    },
+    {
+      "number": "3.9",
+      "kind": "corollary",
+      "labels": [
+        "cor:finite-tail-uniform"
+      ],
+      "start": 1776,
+      "end": 1785,
+      "status": "原假设下完整",
+      "scope_zh": "承接 3.8 的同一参数区间，得到值与径向导数的一致尾展开；略减衰减指数后，估计适用于任意给定有限阶参数导数。",
+      "lean_files": [
+        "FiniteTailComplete.lean"
+      ],
+      "selected_declarations": [
+        "RadialPower.finite_tail_complete",
+        "RadialPower.finite_tail_original_mass_margin"
+      ]
+    },
+    {
+      "number": "3.10",
+      "kind": "lemma",
+      "labels": [
+        "lem:projection"
+      ],
+      "start": 1843,
+      "end": 1859,
+      "status": "原假设下完整",
+      "scope_zh": "原C²,α₀域及原允许的衰减指数：同一实际H¹₀投影的精确Green公式，调和余项全闭域C²,α为O(ε^(m−2)/p)，离中心的真实C¹外误差同阶并包括边界。常数先于参数和配置，无C4假设。",
+      "lean_files": [
+        "PaperProjectionFormulaComplete.lean",
+        "PaperProjectionPhysicalHarmonicSmallness.lean",
+        "PaperProjectionOuterErrorC1.lean",
+        "ProjectionFormulaComplete.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.actual_full_projection_formula"
+      ]
+    },
+    {
+      "number": "3.11",
+      "kind": "proposition",
+      "labels": [
+        "prop:matching"
+      ],
+      "start": 1908,
+      "end": 1919,
+      "status": "原假设下完整",
+      "scope_zh": "由 C² 图边界构造实际 Perron Green 核和 Robin 函数，推出匹配分支存在唯一性、配置可微性和统一误差。",
+      "lean_files": [
+        "PaperMatching.lean",
+        "PaperPerron.lean",
+        "ArxivConcentration.lean",
+        "MatchingComplete.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Perron.proposition_3_11"
+      ]
+    },
+    {
+      "number": "3.12",
+      "kind": "lemma",
+      "labels": [
+        "lem:geometric-error"
+      ],
+      "start": 1985,
+      "end": 2005,
+      "status": "原假设下完整",
+      "scope_zh": "原域上的实际几何匹配构造：共同阈值、固定紧配置与指数比族、匹配方程唯一小分支、实际Dirichlet投影、局部误差和余项同时成立。全部辅助量由原假设构造，保留原C²,α边界。",
+      "lean_files": [
+        "PaperLemma312.lean",
+        "GeometricComplete.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.lemma_3_12"
+      ]
+    },
+    {
+      "number": "4.1",
+      "kind": "lemma",
+      "labels": [
+        "lem:residual"
+      ],
+      "start": 2054,
+      "end": 2070,
+      "status": "原假设下完整",
+      "scope_zh": "同一3.12真实匹配投影的双残差星范数≤Cε^η/p；全域实际势由泡尾和非负外余项控制，外余项对每个M>0为o(ε^M)；逐核势差积分≤Cε^η。原C²,α域及严格质量裕量，阈值先于配置与指数。",
+      "lean_files": [
+        "PaperResidualActualNormalization.lean",
+        "PaperResidualActualLocalSource.lean",
+        "PaperResidualActualLocalPotential.lean",
+        "PaperResidualActualPotentialIntegral.lean",
+        "PaperResidualProjectionSumPDE.lean",
+        "PaperResidualProjectionIdentity.lean",
+        "PaperResidualExteriorGreen.lean",
+        "PaperResidualExteriorProjection.lean",
+        "PaperResidualExteriorUniform.lean",
+        "PaperResidualExteriorActualPower.lean",
+        "PaperResidualExteriorRemainder.lean",
+        "PaperResidualExteriorUniformRemainder.lean",
+        "PaperResidualLocalResidual.lean",
+        "PaperResidualGlobalResidual.lean",
+        "PaperResidualGlobalPotential.lean",
+        "PaperResidualComplete.lean",
+        "ResidualComplete.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.actual_full_residual_and_potential_bounds"
+      ]
+    },
+    {
+      "number": "4.2",
+      "kind": "remark",
+      "labels": [
+        "rem:slow-tails"
+      ],
+      "start": 2106,
+      "end": 2108,
+      "status": "不计入命题数",
+      "scope_zh": "原文评注，原句保存在此表中。",
+      "lean_files": [],
+      "selected_declarations": []
+    },
+    {
+      "number": "4.3",
+      "kind": "lemma",
+      "labels": [
+        "lem:signed-green"
+      ],
+      "start": 2111,
+      "end": 2129,
+      "status": "原假设下完整",
+      "scope_zh": "原逐项L∞源、总变差有界、有符号弱零和离核源sup趋零，推出同一Green/H¹₀逆在避核闭集上值及within导数一致趋零，含纯边界紧集。弱零由原带符号核质量抵消及先limsup_n后R→∞的绝对tightness推出，不加源连续或整列统一L∞界。",
+      "lean_files": [
+        "PaperLemma43.lean",
+        "PaperSignedBoundedGreen.lean",
+        "PaperBoundedDirichletC1.lean",
+        "PaperBoundedGreenWeak.lean",
+        "PaperBoundedGreenOperator.lean",
+        "PaperBoundedGreenUniform.lean",
+        "SignedGreenComplete.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.lemma_4_3",
+        "PlanarArxiv.Construction.lemma_4_3_of_absolute_tightness"
+      ]
+    },
+    {
+      "number": "4.4",
+      "kind": "proposition",
+      "labels": [
+        "prop:linear-inverse"
+      ],
+      "start": 2171,
+      "end": 2179,
+      "status": "原假设下完整",
+      "scope_zh": "原C²,α域和紧可容许配置族上构造同一实际匹配背景与增广逆。存在唯一性、共享乘子、原双统一界、H¹₀/全部有限W²,r及固定p完整输入单位球上的弱一二阶导数和乘子参数连续性均成立。实际核零由吹起、正交、伸缩消除和屏障推出。",
+      "lean_files": [
+        "PaperProposition44.lean",
+        "PaperActualCompleteInverseFamily.lean",
+        "LinearOriginalProjectedInverse.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.proposition_4_4"
+      ]
+    },
+    {
+      "number": "4.5",
+      "kind": "lemma",
+      "labels": [
+        "lem:core-logarithmic-integrability"
+      ],
+      "start": 2343,
+      "end": 2365,
+      "status": "原假设下完整",
+      "scope_zh": "同一3.12实际背景的三项对数积分界和最终矩极限，仅用原L¹_loc系数收敛及有界可测测试函数局部极限。δ²换元、a.e.幂尾、对数原点可积性和一致尾控制均导出，不增强为局部一致或逐点系数收敛。",
+      "lean_files": [
+        "PaperCoreLogMoments.lean",
+        "PaperCoreLogLocalL1.lean",
+        "PaperLemma45.lean",
+        "LinearCoreLogComplete.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.actual_core_log_moment_of_local_L1"
+      ]
+    },
+    {
+      "number": "4.6",
+      "kind": "lemma",
+      "labels": [
+        "lem:nonlinear"
+      ],
+      "start": 2457,
+      "end": 2464,
+      "status": "原假设下完整",
+      "scope_zh": "同一实际投影背景上的正部幂余项满足Cp二次和Cp r_p的Lipschitz估计，全部0<r_p≤C₀/p，覆盖任意有界扰动，不加可测、连续或扰动后正性。",
+      "lean_files": [
+        "PaperLemma46.lean",
+        "NonlinearComplete.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.lemma_4_6_bounded"
+      ]
+    },
+    {
+      "number": "4.7",
+      "kind": "lemma",
+      "labels": [
+        "lem:correction-spatial"
+      ],
+      "start": 2520,
+      "end": 2539,
+      "status": "原假设下完整",
+      "scope_zh": "原C²,α₀域上同一实际族先于任意R、r、0<α<α₀选定。完整内球重标C²,α、环带距离倍梯度与含边界外区C²,α均≤Cε^η；真实嵌套cutoff、共享乘子源、Schauder及within/ordinary导数回传全部实证。无额外源Holder或参数导数假设。",
+      "lean_files": [
+        "PaperNonlinearActualCoreSecond.lean",
+        "PaperNonlinearActualSecondBound.lean",
+        "PaperNonlinearActualRemainder.lean",
+        "PaperNonlinearComplete.lean",
+        "PaperNonlinearBoundedTaylor.lean",
+        "PaperNonlinearBoundedPhysical.lean",
+        "PaperNonlinearBoundedActual.lean",
+        "PaperNonlinearBoundedComplete.lean",
+        "PaperNonlinearClosedBackground.lean",
+        "PaperNonlinearActualInverseMap.lean",
+        "PaperNonlinearBackgroundContinuity.lean",
+        "PaperNonlinearSameBranchBackground.lean",
+        "PaperNonlinearActualFixedPoint.lean",
+        "PaperNonlinearFixedPointForcing.lean",
+        "PaperNonlinearCorrectedPoisson.lean",
+        "PaperNonlinearActualCorrection.lean",
+        "PaperNonlinearSameBranchFixedPoint.lean",
+        "PaperNonlinearClosedCorrectedPoisson.lean",
+        "PaperNonlinearClosedSolutionCorrection.lean",
+        "PaperNonlinearSameBranchC1FixedPoint.lean",
+        "PaperNonlinearSameBranchMultiplierFixedPoint.lean",
+        "PaperNonlinearActualFamily.lean",
+        "PaperNonlinearCorrectedClassical.lean",
+        "PaperNonlinearActualPotentialWeight.lean",
+        "PaperNonlinearLaplacianWeight.lean",
+        "PaperNonlinearActualLaplacianSmall.lean",
+        "PaperNonlinearActualAnnularGradient.lean",
+        "PaperNonlinearActualInnerC1.lean",
+        "PaperNonlinearActualInnerH2.lean",
+        "PaperNonlinearBackgroundHarmonic.lean",
+        "PaperNonlinearBackgroundHarmonicBound.lean",
+        "PaperNonlinearBackgroundHarmonicJets.lean",
+        "PaperNonlinearBackgroundLocalJets.lean",
+        "PaperNonlinearNormalizedBackgroundFormula.lean",
+        "PaperNonlinearExteriorLaplacian.lean",
+        "PaperNonlinearNormalizedErrorJets.lean",
+        "PaperNonlinearNormalizedBaseJets.lean",
+        "PaperNonlinearNormalizedErrorIdentity.lean",
+        "PaperNonlinearNormalizedErrorSmall.lean",
+        "PaperNonlinearActualIncrementW22.lean",
+        "PaperNonlinearNormalizedErrorSobolev.lean",
+        "PaperNonlinearNormalizedResidualW22.lean",
+        "PaperNonlinearResidualRescaleIdentity.lean",
+        "PaperNonlinearOtherBubbleSources.lean",
+        "PaperNonlinearOtherBubbleSobolev.lean",
+        "PaperNonlinearActualResidualW22.lean",
+        "PaperNonlinearMatchingScale.lean",
+        "PaperNonlinearRescaledMultiplierCutoffThree.lean",
+        "PaperNonlinearActualInnerSourceW22.lean",
+        "PaperNonlinearCorrectionSourceClassical.lean",
+        "PaperNonlinearActualInnerC2Holder.lean",
+        "PaperNonlinearActualInnerOrdinaryJets.lean",
+        "PaperNonlinearFamilySpatialCore.lean",
+        "PaperNonlinearExteriorCompactGradient.lean",
+        "PaperNonlinearExteriorSchauder.lean",
+        "PaperNonlinearExteriorCellSourceJets.lean",
+        "PaperNonlinearExteriorPowerHolder.lean",
+        "PaperNonlinearExteriorBackgroundLaplacian.lean",
+        "PaperNonlinearExteriorLiftedSourceHolder.lean",
+        "PaperNonlinearExteriorSourceIdentity.lean",
+        "PaperNonlinearExteriorCutoffPoisson.lean",
+        "PaperNonlinearExteriorHolderAlgebra.lean",
+        "PaperNonlinearExteriorCommutatorHolder.lean",
+        "PaperNonlinearExteriorCutoffEstimates.lean",
+        "PaperNonlinearExteriorCutoffJets.lean",
+        "PaperNonlinearFiniteExteriorCutoff.lean",
+        "PaperNonlinearFiniteCutoffControl.lean",
+        "PaperNonlinearExteriorMultiplierJets.lean",
+        "PaperNonlinearExteriorCutoffReturn.lean",
+        "PaperNonlinearFiniteCutoffEstimates.lean",
+        "PaperNonlinearActualCutoffGeometry.lean",
+        "PaperNonlinearExteriorTruncatedBackground.lean",
+        "PaperNonlinearExteriorTruncatedCorrection.lean",
+        "PaperNonlinearExteriorHolderProducts.lean",
+        "PaperNonlinearExteriorPoweredFields.lean",
+        "PaperNonlinearExteriorLocalizedSource.lean",
+        "PaperNonlinearExteriorCutoffSchauder.lean",
+        "PaperNonlinearActualExteriorJets.lean",
+        "PaperLemma47.lean",
+        "NonlinearOriginalSpatial.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.lemma_4_7"
+      ]
+    },
+    {
+      "number": "4.8",
+      "kind": "lemma",
+      "labels": [
+        "lem:reduced-limit"
+      ],
+      "start": 2628,
+      "end": 2637,
+      "status": "原假设下完整",
+      "scope_zh": "原C²,α域上同一实际族的规范化3ρ圆周力一致趋于相互作用能梯度，误差O(log p/p)。真实平移Gram矩阵统一可逆，逐中心力零当且仅当共享平移乘子全零；固定p参数连续性和紧配置族一致极限均已证。31模块194声明通过。",
+      "lean_files": [
+        "PaperReducedCanonicalCircleBounds.lean",
+        "PaperReducedCanonicalGreenPole.lean",
+        "PaperReducedInteractionDifferentiation.lean",
+        "PaperReducedCanonicalGreenSymmetry.lean",
+        "PaperReducedFamilyForceData.lean",
+        "PaperReducedActualOuterC1.lean",
+        "PaperReducedActualOuterSumC1.lean",
+        "PaperReducedActualOuterCircleC1.lean",
+        "PaperReducedActualOuterCoefficientRate.lean",
+        "PaperReducedActualForceMultiplier.lean",
+        "PaperReducedActualCorrectionIBP.lean",
+        "PaperReducedActualCorrectionGramError.lean",
+        "PaperReducedActualCorrectionGramDecay.lean",
+        "PaperReducedActualCanonicalCircle.lean",
+        "PaperReducedActualCircleCorrectionGradient.lean",
+        "PaperReducedActualCircleCorrectionDecay.lean",
+        "PaperReducedActualCorrectedCircle.lean",
+        "PaperReducedActualCircleStress.lean",
+        "PaperReducedActualCircleValues.lean",
+        "PaperReducedActualCircleEnergy.lean",
+        "PaperReducedActualForceLimit.lean",
+        "PaperReducedActualProjectionGrowth.lean",
+        "PaperReducedActualProjectionGramDecay.lean",
+        "PaperReducedActualTranslationGram.lean",
+        "PaperReducedActualGramUniform.lean",
+        "PaperReducedForceGramCoordinates.lean",
+        "PaperReducedActualForceZero.lean",
+        "PaperReducedActualFamilyC1.lean",
+        "PaperReducedActualFamilyForceContinuity.lean",
+        "PaperReducedActualMatchingFamily.lean",
+        "PaperReducedOriginalLimit.lean",
+        "PaperReducedCorrectionGradientOperator.lean",
+        "PaperReducedCorrectionGradientFamily.lean",
+        "PaperReducedHarmonicFirstJetTaylor.lean",
+        "PaperReducedGreenGradientLifting.lean",
+        "PaperReducedSmoothLiftingGradientC1.lean",
+        "PaperReducedCanonicalGreenGradientIntegrated.lean",
+        "PaperReducedMovingSpatialGradient.lean",
+        "PaperReducedPhysicalHarmonicMovingJet.lean",
+        "PaperReducedActualHarmonicMovingJet.lean",
+        "PaperReducedQuantitativeHarmonicMovingJet.lean",
+        "PaperReducedMatchedHarmonicMovingJet.lean",
+        "PaperReducedMatchedFarMovingJet.lean",
+        "PaperReducedProjectionOuterMovingJet.lean",
+        "PaperReducedCanonicalMatchingJetBounds.lean",
+        "PaperReducedCanonicalProjectionCircleJet.lean",
+        "PaperReducedCanonicalCoefficientMovingJet.lean",
+        "PaperReducedRegularGradientJointC1Integrated.lean",
+        "PaperReducedCanonicalGreenJointGradientIntegrated.lean",
+        "PaperReducedC1CanonicalStressDerivative.lean",
+        "PaperReducedCanonicalCircleGradientC1Integrated.lean",
+        "PaperReducedCanonicalCircleCoefficientBoundsIntegrated.lean",
+        "PaperReducedCanonicalIndividualCircleJetsIntegrated.lean",
+        "PaperReducedCanonicalCircleAllAnglesIntegrated.lean",
+        "PaperReducedCanonicalCircleMovingPairIntegrated.lean",
+        "PaperReducedCanonicalBackgroundCircleErrorIntegrated.lean",
+        "PaperReducedCanonicalBackgroundForceErrorIntegrated.lean",
+        "PaperReducedProjectionSpecIdentity.lean",
+        "PaperReducedActualBackgroundCurveErrorIntegrated.lean",
+        "PaperReducedCanonicalLeadingForceJetIntegrated.lean",
+        "PaperReducedActualBackgroundOperatorErrorIntegrated.lean",
+        "PaperReducedCanonicalStressDifferentialIntegrated.lean",
+        "PaperReducedCanonicalStressPointwiseIntegrated.lean",
+        "PaperReducedC1ActualForceDifferentialErrorIntegrated.lean",
+        "PaperReducedCanonicalLeadingForceBoundsIntegrated.lean",
+        "PaperReducedC1ForceConfigurationEndpointIntegrated.lean",
+        "PaperReducedActualBackgroundGradientFamily.lean",
+        "PaperReducedBackgroundValueFamily.lean",
+        "PaperReducedActualBackgroundJointC1.lean",
+        "PaperReducedActualAmbientBackgroundFamily.lean",
+        "PaperReducedCorrectionGradientSource.lean",
+        "PaperReducedActualCorrectionGradientFamily.lean",
+        "PaperReducedActualCorrectionExteriorSupply.lean",
+        "PaperReducedActualCorrectionJointC1.lean",
+        "PaperReducedCorrectionGradientDerivative.lean",
+        "PaperReducedCorrectionMovingGradient.lean",
+        "PaperReducedAugmentedMovingGradient.lean",
+        "PaperReducedActualCorrectionMovingGradient.lean",
+        "PaperReducedOriginalAmbientCorrectionFamily.lean",
+        "PaperReducedActualCorrectionCircleValueBound.lean",
+        "PaperReducedOriginalAmbientCircleFamily.lean",
+        "PaperReducedOriginalForceFamilyC1.lean",
+        "PaperReducedActualCorrectedForceErrorIntegrated.lean",
+        "PaperReducedActualCorrectionForceC0.lean",
+        "PaperReducedOriginalStatement.lean",
+        "ReducedOriginalLimit.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.original_reduced_limit"
+      ]
+    },
+    {
+      "number": "4.9",
+      "kind": "corollary",
+      "labels": [
+        "cor:centers-degree"
+      ],
+      "start": 2687,
+      "end": 2697,
+      "status": "原假设下完整",
+      "scope_zh": "原连通C²,α域、紧指数比区间及原临界配置，章节参数内部供给。同一正解族具有精确尺度、内C²/闭域外C¹剖面、双能量测度和交叉能量；非退化中心位移O(log p/p)，非零局部度分支统一趋向原配置。构造固定球内真实峰值有原leading-log与O(1/p)余项。",
+      "lean_files": [
+        "PaperConstructionHarmonicLift.lean",
+        "PaperConstructionLiftingNorm.lean",
+        "PaperConstructionParameterDifferential.lean",
+        "PaperConstructionDifferentialNorm.lean",
+        "PaperConstructionLogDerivative.lean",
+        "PaperConstructionGreenLift.lean",
+        "PaperConstructionGreenData.lean",
+        "PaperConstructionDirichlet.lean",
+        "PaperConstructionHarmonicReplacement.lean",
+        "PaperConstructionLiftingRegularity.lean",
+        "PaperConstructionSourceHolder.lean",
+        "PaperConstructionGreenClassical.lean",
+        "PaperConstructionUniformLifting.lean",
+        "PaperConstructionErrors.lean",
+        "PaperConstructionMatchedCells.lean",
+        "PaperConstructionPotentials.lean",
+        "PaperConstructionProjectionClassical.lean",
+        "PaperConstructionMatching.lean",
+        "PaperConstructionLiftingGradientMap.lean",
+        "PaperConstructionLiftingGradientContinuity.lean",
+        "PaperConstructionGreenGradient.lean",
+        "PaperConstructionGreenClosedJets.lean",
+        "PaperConstructionGreenCompactBounds.lean",
+        "PaperCentersActualRate.lean",
+        "PaperCentersActualDegreeExistence.lean",
+        "PaperCentersActualFamilyExistence.lean",
+        "PaperCentersZeroMultiplierPDE.lean",
+        "PaperCentersActualCenterValue.lean",
+        "PaperCentersActualPositivePDE.lean",
+        "PaperCentersActualScaleAmplitude.lean",
+        "PaperCentersNormalizedBackgroundValue.lean",
+        "PaperCentersNormalizedBackgroundC2.lean",
+        "PaperCentersNormalizedCorrectionC2.lean",
+        "PaperCentersActualInnerProfile.lean",
+        "PaperCentersSelectedInnerScale.lean",
+        "PaperCentersChosenFamily.lean",
+        "PaperCentersOriginalDegree.lean",
+        "PaperCentersOriginalNondegenerate.lean",
+        "PaperCentersOriginalPositiveExistence.lean",
+        "PaperCentersOriginalInnerScale.lean",
+        "PaperConstructionCorrectedExteriorValues.lean",
+        "PaperConstructionOuterClosedBackground.lean",
+        "PaperConstructionGreenConfigurationContinuity.lean",
+        "PaperConstructionSelectedPathLimits.lean",
+        "PaperConstructionSelectedEnergyDensity.lean",
+        "PaperConstructionCorrectedCoreNormalization.lean",
+        "PaperConstructionCorrectedCoreBounds.lean",
+        "PaperConstructionSelectedCoreEnergy.lean",
+        "PaperConstructionExteriorEnergy.lean",
+        "PaperConstructionActualCrossEnergy.lean",
+        "PaperConstructionSelectedEnergyMeasures.lean",
+        "PaperConstructionSelectedEnergy.lean",
+        "PaperConstructionCenterAmplitude.lean",
+        "PaperConstructionActualLocalPeaks.lean",
+        "PaperConstructionLocalPeakCanonical.lean",
+        "PaperConstructionSelectedLocalPeaks.lean",
+        "PaperConstructionSelectedPeakPaths.lean",
+        "PaperConstructionActualOuterError.lean",
+        "PaperConstructionScaledOuterRate.lean",
+        "PaperConstructionCanonicalOuterRate.lean",
+        "PaperConstructionSelectedOuter.lean",
+        "PaperCentersOriginalOuter.lean",
+        "PaperCentersOriginalEnergy.lean",
+        "PaperConstructionSelectedOuterPath.lean",
+        "PaperConstructionAmplitudeLogPeak.lean",
+        "PaperConstructionPeakWitness.lean",
+        "PaperConstructionFixedBallPeaks.lean",
+        "PaperConstructionFixedPeakLeadingLog.lean",
+        "PaperConstructionSelectedFixedPeaks.lean",
+        "PaperCentersOriginalConstruction.lean",
+        "PaperConstructionOriginalQuantifiers.lean",
+        "PaperConstructionPrescribedBallPeaks.lean",
+        "PaperConstructionPrescribedPeakLeadingLog.lean",
+        "PaperConstructionSelectedPrescribedPeaks.lean",
+        "PaperConstructionPrescribedFinal.lean",
+        "PaperCorollary49.lean",
+        "ConstructionOriginalQuantifiers.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.corollary_4_9_degree",
+        "PlanarArxiv.Construction.corollary_4_9_nondegenerate"
+      ]
+    },
+    {
+      "number": "5.1",
+      "kind": "lemma",
+      "labels": [
+        "lem:sharp-inverse"
+      ],
+      "start": 2746,
+      "end": 2767,
+      "status": "原假设下完整",
+      "scope_zh": "原C²,α₀域和真实修正上的指定矩增广逆：任意连续forcing，H¹₀及全部有限W²,t解、Cp解界、C共享乘子界。任意H¹₀弱代表均AE唯一，乘子严格唯一；固定p原增广forward是完整零迹C²,α×R^(2k)到C⁰,α×R^(2k)连续线性同构，0<α≤α₀。小性、Kronecker矩与Holder系数均由原构造导出。",
+      "lean_files": [
+        "PaperSharpClosedLaplacian.lean",
+        "PaperSharpHolderForwardEquation.lean",
+        "PaperSharpHolderAugmentedEquiv.lean",
+        "PaperSharpActualHolderForcing.lean",
+        "PaperSharpActualHolderCoefficients.lean",
+        "PaperSharpActualFixedHolderBound.lean",
+        "PaperSharpActualHolderInverse.lean",
+        "PaperSharpActualHolderEquiv.lean",
+        "PaperSharpActualPotentialDifference.lean",
+        "PaperSharpPotentialMultiplier.lean",
+        "PaperSharpEquationBridge.lean",
+        "PaperSharpClosedDataTransfer.lean",
+        "PaperSharpActualZeroMomentInverse.lean",
+        "PaperSharpActualZeroMomentSolution.lean",
+        "PaperSharpActualMomentLift.lean",
+        "PaperSharpActualLiftWeight.lean",
+        "PaperSharpActualPrescribedLift.lean",
+        "PaperSharpActualPrescribedSolution.lean",
+        "PaperSharpActualPrescribedOperator.lean",
+        "PaperSharpWeakUniqueness.lean",
+        "PaperSharpOriginalFullInverse.lean",
+        "PaperCoupledWeakRepresentatives.lean",
+        "SharpOriginalFullInverse.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.actual_sharp_full_inverse"
+      ]
+    },
+    {
+      "number": "5.2",
+      "kind": "lemma",
+      "labels": [
+        "lem:transport-data"
+      ],
+      "start": 2827,
+      "end": 2844,
+      "status": "原假设下完整",
+      "scope_zh": "原C²,α域、同一实际匹配背景的四类输运估计，含原闭域远区的值与within一阶导数；参数、阈值和常数先于指数比、配置与方向。75模块454声明已核。",
+      "lean_files": [
+        "PaperLemma52.lean",
+        "TransportOriginalCurveData.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.lemma_5_2"
+      ]
+    },
+    {
+      "number": "5.3",
+      "kind": "proposition",
+      "labels": [
+        "prop:transport-correction"
+      ],
+      "start": 2929,
+      "end": 2937,
+      "status": "原假设下完整",
+      "scope_zh": "同一实际校正族和共享乘子的真普通Fréchet导数及输运导数；全域Cpε^η校正导数界、Cε^η乘子导数界，原积分圆固定开邻域的空间C¹界。原C²,α假设，原配置和方向全部量词。35模块242声明已核。",
+      "lean_files": [
+        "PaperCorrectionOriginalStatement.lean",
+        "PaperCorrectionActualFamilyCoefficients.lean",
+        "PaperCorrectionActualPreconditionedInverse.lean",
+        "PaperCorrectionActualFixedPoint.lean",
+        "PaperCorrectionFixedPointRealization.lean",
+        "PaperCorrectionActualFamilyC1.lean",
+        "PaperCorrectionConstructedFamilyC1.lean",
+        "PaperCorrectionNeighborhoodFamilyC1.lean",
+        "PaperCorrectionBackgroundRadiusIdentity.lean",
+        "PaperCorrectionBackgroundIdentityTransfer.lean",
+        "PaperCorrectionClosedPair.lean",
+        "PaperCorrectionOriginalRadiusSupply.lean",
+        "PaperCorrectionActualFamilyParameterPoisson.lean",
+        "PaperCorrectionExteriorSharpPotential.lean",
+        "PaperCorrectionActualSharpEstimate.lean",
+        "PaperCorrectionActualCircleC1.lean",
+        "PaperCorrectionQuantitativeTransportBounds.lean",
+        "PaperCorrectionCanonicalProjectionIdentity.lean",
+        "PaperCorrectionActualFamilyGerm.lean",
+        "PaperCorrectionParameterPoissonRadiusTransfer.lean",
+        "PaperCorrectionConstructDifferentialData.lean",
+        "PaperCorrectionOriginalTransportFamily.lean",
+        "PaperCorrectionDifferentialActualDerivatives.lean",
+        "PaperTransportCorrectionActualSourcePoisson.lean",
+        "CorrectionOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.actual_original_transport_correction",
+        "PlanarArxiv.Construction.actual_neighborhood_correction_family_C1",
+        "PlanarArxiv.Construction.actual_nonlinear_correction_source_poisson"
+      ]
+    },
+    {
+      "number": "5.4",
+      "kind": "proposition",
+      "labels": [
+        "prop:reduced-C1"
+      ],
+      "start": 2992,
+      "end": 3003,
+      "status": "原假设下完整",
+      "scope_zh": "同一实际移动圆力除以CuCv/p²，完整配置空间C¹值与Fréchet算子范数的误差≤C log(p)/p；原K上由开邻域供给普通导数。",
+      "lean_files": [
+        "PaperReducedOriginalStatement.lean",
+        "ReducedOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.actual_original_reduced_C1"
+      ]
+    },
+    {
+      "number": "5.5",
+      "kind": "corollary",
+      "labels": [
+        "cor:unique-reduced-zero"
+      ],
+      "start": 3046,
+      "end": 3053,
+      "status": "原假设下完整",
+      "scope_zh": "原非退化临界配置内部供给固定凸球和章节参数；同一实际约化族唯一零点、导数可逆、κ连续中心与闭域首jet连续解族。",
+      "lean_files": [
+        "PaperUniqueReducedZeroOriginalStatement.lean",
+        "UniqueReducedZeroOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.actual_original_unique_reduced_zero"
+      ]
+    },
+    {
+      "number": "5.6",
+      "kind": "proposition",
+      "labels": [
+        "prop:refined-reduced-map"
+      ],
+      "start": 3093,
+      "end": 3120,
+      "status": "原假设下完整",
+      "scope_zh": "原C²,α域，同一实际圆力除以逐核αᵢβᵢ；保留αⱼ/αᵢ+βⱼ/βᵢ，值误差ε^(m−2)+pε^η、全配置导数误差ε^(m−2)+p²ε^η，最终完整配置C¹展开误差≤C/p²。",
+      "lean_files": [
+        "PaperRefinedOriginalStatement.lean",
+        "RefinedOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.actual_original_refined_reduced_map"
+      ]
+    },
+    {
+      "number": "5.7",
+      "kind": "corollary",
+      "labels": [
+        "cor:center-first-correction"
+      ],
+      "start": 3184,
+      "end": 3200,
+      "status": "原假设下完整",
+      "scope_zh": "同一实际A/Ξ、共享乘子全零，原+4π(1+κ⁻¹)H*逆S*/p中心首项与O(p⁻²)余项、原配置两种范数；单核真实Robin临界与两种指数位移均成立。",
+      "lean_files": [
+        "PaperFirstCorrectionOriginalStatement.lean",
+        "FirstCorrectionOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.actual_original_center_first_correction"
+      ]
+    },
+    {
+      "number": "5.8",
+      "kind": "remark",
+      "labels": [
+        "rem:peak-location-first-correction"
+      ],
+      "start": 3224,
+      "end": 3230,
+      "status": "不计入命题数",
+      "scope_zh": "原文评注，原句保存在此表中。",
+      "lean_files": [],
+      "selected_declarations": []
+    },
+    {
+      "number": "5.9",
+      "kind": "theorem",
+      "labels": [
+        "thm:constructed-nondegenerate"
+      ],
+      "start": 3234,
+      "end": 3246,
+      "status": "原假设下完整",
+      "scope_zh": "全部配置零点的真实中心导数核同构，含弱解、经典解及简单零点的孤立性。",
+      "lean_files": [
+        "PaperActualTangentKernelEquiv.lean",
+        "PaperActualReverseGramDomination.lean",
+        "PaperActualReducedKernelIdentity.lean",
+        "PaperActualReducedKernelEquiv.lean",
+        "PaperActualGeneralKernel.lean",
+        "PaperDirichletKernelRegularity.lean",
+        "PaperDirichletKernelIdentification.lean",
+        "PaperGeneralKernelOriginalFamily.lean",
+        "PaperPhysicalKernelIdentification.lean",
+        "PaperActualFullKernel.lean",
+        "PaperFullKernelOriginalFamily.lean",
+        "PaperKernelOriginalStatement.lean",
+        "PaperTangentKernelEquiv.lean",
+        "ConstructedNondegenerateActualConclusion.lean",
+        "ConstructedNondegenerateOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.theorem_5_9"
+      ]
+    },
+    {
+      "number": "5.10",
+      "kind": "lemma",
+      "labels": [
+        "lem:tube-modulation"
+      ],
+      "start": 3313,
+      "end": 3326,
+      "status": "原假设下完整",
+      "scope_zh": "原任意配置与原有序产品邻域，内部供给同一实际族和章节参数；原双分量sup和距离d≤r0/p给真实Q正交矩、逐中心Cpδᵢd位移和Cd新残差，并在固定正半径r1/p缩放球内唯一，含d=0，无临界或非退化假设。",
+      "lean_files": [
+        "PaperTubeModulationOriginalFamily.lean",
+        "TubeModulationActualConclusion.lean",
+        "TubeModulationOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.lemma_5_10"
+      ]
+    },
+    {
+      "number": "5.11",
+      "kind": "theorem",
+      "labels": [
+        "thm:tube-uniqueness"
+      ],
+      "start": 3382,
+      "end": 3395,
+      "status": "原假设下完整",
+      "scope_zh": "原c*/p²范围内任意正解等于唯一约化零点族，所有原ρ/2标签邻域中的表示均唯一；同一非退化A/Ξ有c*/(2p²)原正解孤立半径。由真实调制和Cp线性逆在多项式小球比较固定点，未添加待证唯一性或能量界。",
+      "lean_files": [
+        "PaperTubeNondegenerateIsolation.lean",
+        "PolynomialUniquenessOriginalStatement.lean",
+        "PolynomialUniquenessActualRigidity.lean",
+        "TubeUniquenessOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.theorem_5_11_nondegenerate",
+        "RadialPower.TubeUniqueness.actual_family_polynomial_tube_rigidity"
+      ]
+    },
+    {
+      "number": "5.12",
+      "kind": "lemma",
+      "labels": [
+        "lem:Pohozaev-no-additional-mass"
+      ],
+      "start": 3448,
+      "end": 3459,
+      "status": "原假设下完整",
+      "scope_zh": "在原文伸缩球上证明质量相等与两源紧性。极限质量关系由整平面极限方程导出。 正文按通常吹起尺度 δₙ>0 读取。若允许带符号尺度，单位盘反例已通过 Lean：局部 C² 极限的两项质量均大于2，负半径球内两项积分均为0。",
+      "lean_files": [
+        "PaperSignedScaleDiskData.lean",
+        "PaperSignedScaleDiskCounterexample.lean",
+        "ArxivTightness.lean",
+        "ReversePohozaevNoAdditionalMassOriginal.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.SignedScale.signed_disk_example_exists",
+        "PlanarArxiv.SignedScale.signed_disk_mass_contradiction",
+        "PlanarArxiv.no_additional_mass"
+      ]
+    },
+    {
+      "number": "5.13",
+      "kind": "proposition",
+      "labels": [
+        "prop:Pohozaev-tightness-conditions"
+      ],
+      "start": 3474,
+      "end": 3505,
+      "status": "原假设下完整",
+      "scope_zh": "用原物理开球内的三分之一半径计算 Pohozaev 不等式，再将紧性推回整个原球。 正文机器证明使用通常的正吹起尺度 δₙ>0。",
+      "lean_files": [
+        "ArxivOuterCriterion.lean",
+        "ArxivTightness.lean",
+        "ReversePohozaevOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.interiorCore",
+        "PlanarArxiv.outer_mass_criterion"
+      ]
+    },
+    {
+      "number": "5.14",
+      "kind": "lemma",
+      "labels": [
+        "lem:bridge-log-inverse"
+      ],
+      "start": 3529,
+      "end": 3552,
+      "status": "原假设下完整",
+      "scope_zh": "从原可测衰减系数及局部一致极限，证明对数加权空间的一致逆估计。使用原文的逐点和上确界，右端两项为物理函数的中心梯度。",
+      "lean_files": [
+        "PaperLogKernelClassification.lean",
+        "PaperLogPotentialDistribution.lean",
+        "PaperLogPotentialLocalLipschitz.lean",
+        "PaperLogFixedPointRegularity.lean",
+        "PaperLogGradientOperator.lean",
+        "PaperLogNormalizedKernel.lean",
+        "PaperLogLimitEstimate.lean",
+        "PaperLogPerturbedEstimate.lean",
+        "PaperLogPairNorm.lean",
+        "PaperLemma514.lean",
+        "PaperLogInverseGradientConvergence.lean",
+        "PaperLogPotentialDifferentiability.lean",
+        "PaperLogPotentialCompactOperator.lean",
+        "PaperLogInversePotentialBound.lean",
+        "PaperLogInverseUniformTail.lean",
+        "PaperLogInverseEquicontinuity.lean",
+        "PaperLogInverseOperatorConvergence.lean",
+        "PaperLogInfinityCompactness.lean",
+        "PaperActualLogPotentialCompactness.lean",
+        "ArxivCompactInverse.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.LogInverse.lemma_5_14_original",
+        "PlanarArxiv.LogInverse.PaperLogInversePotentialBound",
+        "PlanarArxiv.LogInverse.PaperLogInverseUniformTail",
+        "PlanarArxiv.compact_inverse_estimate",
+        "PlanarArxiv.compact_inverse_perturbation"
+      ]
+    },
+    {
+      "number": "5.15",
+      "kind": "lemma",
+      "labels": [
+        "lem:multicore-entry"
+      ],
+      "start": 3588,
+      "end": 3665,
+      "status": "原假设下完整",
+      "scope_zh": "两原子质量均为8πe，全列局部C²、闭域外区C¹、真实源紧性和逐点对数尾界。",
+      "lean_files": [
+        "PaperInteriorHessianFromFirstJets.lean",
+        "PaperMulticoreSourceFirstJets.lean",
+        "PaperInteriorHessianConvergence.lean",
+        "PaperMulticoreHessianJets.lean",
+        "PaperMulticoreActualC2Compactness.lean",
+        "PaperMulticorePeakDensity.lean",
+        "PaperMulticorePeakBounds.lean",
+        "PaperMulticoreEnergyData.lean",
+        "PaperMulticoreActualPeaks.lean",
+        "PaperMulticoreActualScale.lean",
+        "PaperMulticoreNormalizedComparison.lean",
+        "PaperMulticoreSmallPower.lean",
+        "PaperMulticoreNormalizedDefect.lean",
+        "PaperMulticoreUniformComparison.lean",
+        "PaperMulticoreActualComparison.lean",
+        "PaperMulticoreGrowingDomains.lean",
+        "PaperMulticoreActualHarnack.lean",
+        "PaperMulticoreLocalBounds.lean",
+        "PaperMulticoreActualCompactness.lean",
+        "PaperMulticorePlanarLogUpper.lean",
+        "PaperMulticoreLogMassDecay.lean",
+        "PaperMulticoreTightSourceExcess.lean",
+        "PaperMulticoreFieldLogDecay.lean",
+        "PaperMulticoreSubsequenceLogTail.lean",
+        "PaperMulticoreFullLogTail.lean",
+        "PaperMulticoreSourceDensityBound.lean",
+        "PaperMulticoreTruncatedSources.lean",
+        "PaperMulticoreTightSourceData.lean",
+        "PaperMulticoreFullExtendedTightness.lean",
+        "PaperMulticoreBoundedLogKernel.lean",
+        "PaperMulticoreMeasurableLogUpper.lean",
+        "PaperMulticoreSemilinearLimit.lean",
+        "PaperMulticoreActualClassicalLimit.lean",
+        "PaperMulticoreSourceBallMass.lean",
+        "PaperMulticoreFiniteMassLimit.lean",
+        "PaperMulticoreActualSourceBudget.lean",
+        "PaperMulticoreActualFiniteMass.lean",
+        "PaperMulticoreEntireClassification.lean",
+        "PaperMulticoreFullSourceDecay.lean",
+        "PaperMulticoreUniformAllTails.lean",
+        "PaperMulticoreEntryData.lean",
+        "PaperMulticoreEntryPositive.lean",
+        "PaperMulticoreEntryShift.lean",
+        "PaperMulticoreOriginalEntry.lean",
+        "PaperMulticoreLocalComparison.lean",
+        "PaperMulticoreHarnack.lean",
+        "PaperMulticoreEnergyBounds.lean",
+        "PaperMulticoreRescaledBounds.lean",
+        "PaperMulticoreCanonicalUniform.lean",
+        "PaperMulticoreUniformSubsequence.lean",
+        "PaperMulticoreFullC2Limits.lean",
+        "PaperMulticoreFullTightness.lean",
+        "PaperMulticoreLocalSourceWeak.lean",
+        "PaperMulticoreSourceCoefficients.lean",
+        "PaperMulticoreFixedSourceCoefficients.lean",
+        "PaperMulticoreFarLogSource.lean",
+        "PaperMulticoreLogAffine.lean",
+        "PaperMulticoreNormalizedPotential.lean",
+        "PaperMulticoreTotalSourceBudget.lean",
+        "PaperMulticoreActualLogRepresentation.lean",
+        "PaperMulticoreScalarFieldStability.lean",
+        "PaperMulticoreOuterSubsequence.lean",
+        "PaperMulticoreFullOuterLimits.lean",
+        "PaperMulticoreRegularOscillation.lean",
+        "PaperMulticoreCenteredPotential.lean",
+        "PaperMulticoreJointData.lean",
+        "PaperMulticoreJointExtraction.lean",
+        "PaperMulticoreJointSubsequence.lean",
+        "PaperMulticoreLocalSequenceSupply.lean",
+        "PaperMulticoreTightData.lean",
+        "PaperMulticoreActualTightLimit.lean",
+        "PaperMulticoreAtomQuantization.lean",
+        "PaperMulticoreCanonicalIdentification.lean",
+        "PaperMulticoreAllAtomQuantization.lean",
+        "PaperMulticoreFullScalarLimits.lean",
+        "PaperMulticoreCanonicalContinuity.lean",
+        "PaperMulticoreEnergySubsequence.lean",
+        "PaperMulticoreMovingMass.lean",
+        "PaperMulticoreHeightMass.lean",
+        "PaperMulticoreOuterMassAlgebra.lean",
+        "PaperMulticoreParameterCompactness.lean",
+        "PaperMulticoreSourceSubsequence.lean",
+        "PaperMulticorePohozaevTightness.lean",
+        "PaperMulticoreExtendedTightness.lean",
+        "PaperMulticoreBoundaryAverages.lean",
+        "ArxivCoreData.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Multicore.lemma_5_15_original",
+        "PlanarArxiv.core_prefactors",
+        "PlanarArxiv.core_maximum_jet"
+      ]
+    },
+    {
+      "number": "5.16",
+      "kind": "proposition",
+      "labels": [
+        "prop:bounded-energy-finite-cores"
+      ],
+      "start": 3875,
+      "end": 3893,
+      "status": "原假设下完整",
+      "scope_zh": "任意预给子列上进一步同时抽取量子化能量测度、临界配置及内外区收敛。",
+      "lean_files": [
+        "PaperFiniteCoresGeometry.lean",
+        "PaperFiniteCoresBalance.lean",
+        "PaperFiniteCoresCritical.lean",
+        "PaperFiniteCoresData.lean",
+        "PaperProposition516.lean",
+        "ArxivCoreData.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Multicore.proposition_5_16_original",
+        "PlanarArxiv.count_of_quantized_energy"
+      ]
+    },
+    {
+      "number": "5.17",
+      "kind": "corollary",
+      "labels": [
+        "cor:robin-energy-gap"
+      ],
+      "start": 4172,
+      "end": 4191,
+      "status": "原假设下完整",
+      "scope_zh": "已证任意有序原子构形的二阶能量差极限、单峰能量差为小量的充要条件，以及唯一无序非退化临界能级的全列最终分支识别。",
+      "lean_files": [
+        "PaperRobinGapCellData.lean",
+        "PaperRobinGapActualCellData.lean",
+        "PaperRobinGapCellAmplitudeLimit.lean",
+        "PaperRobinGapPairedData.lean",
+        "PaperRobinGapOriginal.lean",
+        "PaperRobinGapConsequencesOriginal.lean",
+        "PaperRobinGapQuantizedTransfer.lean",
+        "PaperRobinGapAmplitudeRatio.lean",
+        "PaperRobinGapPhysicalCellSums.lean",
+        "PaperRobinGapQuotientLimit.lean",
+        "PaperRobinGapMovingCenters.lean",
+        "PaperRobinGapSingle.lean",
+        "PaperRobinGapUniqueLevel.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.RobinGap.sharp_on_atoms_original",
+        "PlanarArxiv.RobinGap.single_gap_iff_original",
+        "PlanarArxiv.RobinGap.branch_at_unique_level_original",
+        "PlanarArxiv.RobinGap.physical_gap_of_cell_sums",
+        "PlanarArxiv.RobinGap.sharp_gap_of_moving_quotient",
+        "PlanarArxiv.RobinGap.single_gap_iff",
+        "PlanarArxiv.RobinGap.eventual_branch_at_unique_level"
+      ]
+    },
+    {
+      "number": "5.18",
+      "kind": "corollary",
+      "labels": [
+        "cor:annulus-orbit"
+      ],
+      "start": 4259,
+      "end": 4274,
+      "status": "原假设下完整",
+      "scope_zh": "圆环上的低能正解均属同一最低能量旋转轨道，线性化核由旋转导数张成。每个 k≥2 均有中心为正多边形的同一族正解，E_k<k E_min 且能量比一致趋于 k；k=2 给出反足双峰。",
+      "lean_files": [
+        "PaperAnnulusPeakEnumeration.lean",
+        "PaperAnnulusOriginal.lean",
+        "PaperIdentificationConfigurationRestriction.lean",
+        "PaperAnnulusLocalIdentification.lean",
+        "PaperAnnulusShellIdentification.lean",
+        "PaperAnnulusOrbitOriginal.lean",
+        "PaperAnnulusLogSeries.lean",
+        "PaperAnnulusImageHarmonic.lean",
+        "PaperAnnulusImageBoundary.lean",
+        "PaperAnnulusPerronFormula.lean",
+        "PaperAnnulusDiagonalSeries.lean",
+        "PaperAnnulusRobinCurvature.lean",
+        "PaperAnnulusRobinMinimum.lean",
+        "PaperAnnulusCriticalRadius.lean",
+        "PaperLowEnergySingleCore.lean",
+        "PaperAnnulusLowEnergyRadius.lean",
+        "PaperAnnulusGreenIsometry.lean",
+        "PaperAnnulusMatchingSymmetry.lean",
+        "PaperAnnulusPolygon.lean",
+        "PaperAnnulusPolygonBarrier.lean",
+        "PaperAnnulusPolygonSigns.lean",
+        "PaperAnnulusFamilyMatching.lean",
+        "PaperAnnulusCircleSymmetry.lean",
+        "PaperAnnulusStressSymmetry.lean",
+        "PaperAnnulusPoissonSymmetry.lean",
+        "PaperAnnulusProjectionSymmetry.lean",
+        "PaperAnnulusTranslationWeights.lean",
+        "PaperAnnulusBackgroundFields.lean",
+        "PaperAnnulusCoupledTransport.lean",
+        "PaperAnnulusCorrectionData.lean",
+        "PaperAnnulusProjectedCorrection.lean",
+        "PaperAnnulusNonlinearSymmetry.lean",
+        "PaperAnnulusHolderDomain.lean",
+        "PaperAnnulusDihedral.lean",
+        "PaperAnnulusPolygonDerivative.lean",
+        "PaperAnnulusAmbientSymmetry.lean",
+        "PaperAnnulusEquivariantFamily.lean",
+        "PaperAnnulusPolygonScalar.lean",
+        "PaperAnnulusPolygonForceZero.lean",
+        "PaperAnnulusPolygonBranch.lean",
+        "PaperAnnulusFamilyProfiles.lean",
+        "PaperAnnulusPolygonMeasures.lean",
+        "PaperAnnulusPolygonScaledEnergy.lean",
+        "PaperAnnulusPolygonEnergy.lean",
+        "PaperAnnulusCriticalBracket.lean",
+        "PaperAnnulusAxisGradient.lean",
+        "PaperAnnulusShellEstimate.lean",
+        "PaperAnnulusSimpleZero.lean",
+        "PaperAnnulusRotationPaths.lean",
+        "PaperAnnulusShellBranch.lean",
+        "PaperAnnulusShellKernel.lean",
+        "PaperAnnulusPhysicalOrbit.lean",
+        "PaperAnnulusPhysicalKernel.lean",
+        "PaperAnnulusShellClassification.lean",
+        "PaperAnnulusLeastOrbit.lean",
+        "PaperRobinGapAtomicTests.lean",
+        "PaperAnnulusPolygonAtoms.lean",
+        "PaperAnnulusPolygonStrict.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.AnnularGreen.corollary_5_18",
+        "PlanarArxiv.AnnularGreen.annular_low_energy_orbit",
+        "PlanarArxiv.AnnularGreen.annulus_unique_critical_radius",
+        "PlanarArxiv.AnnularGreen.low_energy_annular_concentration",
+        "PlanarArxiv.AnnularGreen.polygon_energy_eq",
+        "PlanarArxiv.AnnularGreen.polygon_strict_improvement",
+        "PlanarArxiv.AnnularGreen.equivariant_family_exists",
+        "PlanarArxiv.AnnularGreen.polygon_branch_exists",
+        "PlanarArxiv.AnnularGreen.PolygonBranch.uniform_energy",
+        "PlanarArxiv.AnnularGreen.ShellBranch.reduced_kernel",
+        "PlanarArxiv.AnnularGreen.ShellBranch.rotation_kernel",
+        "PlanarArxiv.AnnularGreen.ShellBranch.low_energy_classification",
+        "PlanarArxiv.AnnularGreen.PolygonBranch.strict_energy_of_sharp_gap",
+        "PlanarArxiv.AnnularGreen.PolygonBranch.local_peaks"
+      ]
+    },
+    {
+      "number": "5.19",
+      "kind": "lemma",
+      "labels": [
+        "lem:finite-superlevel-energy"
+      ],
+      "start": 4327,
+      "end": 4337,
+      "status": "原假设下完整",
+      "scope_zh": "原任意p,q→∞、有限内部集合、真实峰值和有界、单个分量在集合外严格局部suplimsup<1，导出全原列PE统一有界。未预设指数比或能量上界；实际源/能量归一化共同抽取与Pohozaev排除全部导出。",
+      "lean_files": [
+        "PaperLemma519.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Concentration.lemma_5_19_original"
+      ]
+    },
+    {
+      "number": "5.20",
+      "kind": "proposition",
+      "labels": [
+        "prop:individual-peaks"
+      ],
+      "start": 4474,
+      "end": 4492,
+      "status": "原假设下完整",
+      "scope_zh": "同一1.3构造族每个原固定物理核内存在唯一临界点、严格非退化最大值；峰位移Cpδε^η，实际尺度Hessian与径向基态极限一致。包括任意实际约化零点与非零度分支。",
+      "lean_files": [
+        "PaperFineScalesOriginal.lean",
+        "IndividualPeaksActualPhysicalPeaks.lean",
+        "IndividualPeaksOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.original_nondegenerate_construction_refined_peaks"
+      ]
+    },
+    {
+      "number": "5.21",
+      "kind": "theorem",
+      "labels": [
+        "thm:fine"
+      ],
+      "start": 4550,
+      "end": 4573,
+      "status": "原假设下完整",
+      "scope_zh": "同一构造族的logδ误差O(1/p)、形状参数误差O(1/p²)、真实达到最大值的高度误差O(log²p/p²)，全部原常数和参数一致性。",
+      "lean_files": [
+        "PaperFineScalesOriginal.lean",
+        "FineScalesActualHeights.lean",
+        "FineScalesOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.original_nondegenerate_construction_refined_peaks"
+      ]
+    },
+    {
+      "number": "5.22",
+      "kind": "remark",
+      "labels": [
+        "rem:scale-normalization"
+      ],
+      "start": 4592,
+      "end": 4604,
+      "status": "不计入命题数",
+      "scope_zh": "原文评注，原句保存在此表中。",
+      "lean_files": [],
+      "selected_declarations": []
+    },
+    {
+      "number": "5.23",
+      "kind": "lemma",
+      "labels": [
+        "lem:component-comparison"
+      ],
+      "start": 4611,
+      "end": 4618,
+      "status": "原假设下完整",
+      "scope_zh": "在两个峰值有界、指数比位于固定紧区间时证明分量差估计及有界指数差推论。",
+      "lean_files": [
+        "ComponentComparison.lean"
+      ],
+      "selected_declarations": [
+        "PlanarPDE.component_comparison_compact",
+        "PlanarPDE.component_comparison_bigO"
+      ]
+    },
+    {
+      "number": "5.24",
+      "kind": "corollary",
+      "labels": [
+        "cor:bounded-gap"
+      ],
+      "start": 4634,
+      "end": 4648,
+      "status": "原假设下完整",
+      "scope_zh": "原q=p+θ、全部带符号|θ|≤Θ，同一ρ与同一构造族；尺度−θ/8、两高度∓θ/4及Λ1=3log2/2+3/4均由真实尺度/峰值展开推出。另含非零局部度分支。",
+      "lean_files": [
+        "PaperBoundedGapOriginal.lean",
+        "PaperC2HolderUniform.lean",
+        "PaperClosedFirstJetFromValues.lean",
+        "PaperPlaneFlatSchauder.lean",
+        "PaperPlaneCompactSchauder.lean",
+        "PaperC2HarmonicC1Bound.lean",
+        "PaperC2UniformGradient.lean",
+        "PaperC2HarmonicLiftC1.lean",
+        "PaperC2RoughHigher.lean",
+        "PaperC2SmallSlope.lean",
+        "PaperC2HalfBallRepresentative.lean",
+        "PaperC2PhysicalHigher.lean",
+        "PaperC2Interpolation.lean",
+        "PaperC2UniqueDiff.lean",
+        "BoundedGapOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Construction.original_nondegenerate_bounded_signed_gap",
+        "PlanarArxiv.SchauderBridge.originalHolderGreen_uniform",
+        "PlanarArxiv.OAIBoundary.halfspace_schauder_zero_trace_forcing",
+        "DifferentialGeometry.Analysis.PaperPlaneCompactSchauder.exists_planar_compact_schauder_constant",
+        "PlanarArxiv.BoundaryRegularity.perron_harmonic_lift_closed_C1_uniform_bound",
+        "PlanarArxiv.Concentration.original_C2_uniform_within_gradient_bound",
+        "PlanarArxiv.BoundaryRegularity.perron_harmonic_lift_closed_C1",
+        "RadialPower.ProjectedLinear.C2GraphBoundaryAt_rough_poisson_patch_even",
+        "RadialPower.ProjectedLinear.secondWitnessAtExponent_closedHalfBall_representative",
+        "PlanarArxiv.BoundaryGeometry.original_domain_uniform_interpolation_c2",
+        "PlanarArxiv.BoundaryGeometry.finite_C2_uniqueDiffOn_closure"
+      ]
+    },
+    {
+      "number": "5.25",
+      "kind": "lemma",
+      "labels": [
+        "lem:dirichlet-schur-reduction"
+      ],
+      "start": 4752,
+      "end": 4767,
+      "status": "原假设下完整",
+      "scope_zh": "完整：实际H₀¹梯度坐标、原幂权p v^(p−1)与q u^(q−1)、唯一弱重构z、真实积分平方配方、允许退化的有限负指标、线性化核同构、非退化时每个完整Dirichlet正交基截断的负指标最终n+d。代码覆盖p,q≥1，包含原文第3–5节的大指数框架及p,q≥2应用；不声称亚线性指数。",
+      "lean_files": [
+        "native-R56/PaperLaneEmdenIndex.lean",
+        "native-R56/PaperPhysicalIndex.lean",
+        "native-R56/PaperPhysicalForms.lean",
+        "native-R56/PaperPhysicalKernel.lean",
+        "native-R56/PaperSymmetricIndex.lean",
+        "native-R56/PaperEnergyDimension.lean",
+        "native-R56/PaperPowerWeights.lean",
+        "native-R56/PaperDirichletBasis.lean",
+        "native-R56/PaperPhysicalOperatorBridge.lean",
+        "PaperHessianRotation.lean",
+        "PaperHessianGalerkin.lean",
+        "PublicHilbertExhaustion.lean",
+        "PublicOrthogonalAssembly.lean",
+        "native-R56/PaperPhysicalSchur.lean",
+        "PaperInertia.lean",
+        "PaperCompactCompression.lean",
+        "PaperProjectedSchur.lean",
+        "PaperRelativeIndex.lean",
+        "PaperPositiveGap.lean",
+        "PaperSpectralGap.lean",
+        "PaperSchurApproximation.lean",
+        "PaperFiniteModes.lean",
+        "PaperReverseSchur.lean",
+        "PaperGalerkin.lean",
+        "ArxivSchur.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.PhysicalSchur.lane_emden_relative_index",
+        "PlanarArxiv.PhysicalSchur.physical_square_completion",
+        "PlanarArxiv.PhysicalSchur.physical_scalar_finite_index",
+        "PlanarArxiv.PhysicalSchur.physicalKernelEquiv",
+        "PlanarArxiv.PhysicalSchur.physical_reconstruction_unique",
+        "PlanarArxiv.PhysicalSchur.exists_dirichlet_eigenbasis",
+        "PlanarArxiv.PhysicalSchur.power_weight_representative",
+        "PlanarArxiv.ProjectedSchur.hessian_galerkin_relative_index",
+        "PlanarArxiv.PhysicalSchur.physicalSchur_weak_pair_iff_rotated",
+        "PlanarArxiv.PhysicalSchur.weak_dirichlet_reconstruction",
+        "PlanarArxiv.InertiaStability.eventually_negative_index_stability",
+        "PlanarArxiv.CompactCompression.tendsto_compact_compression",
+        "PlanarArxiv.ProjectedSchur.projected_schur_eventually_same_index",
+        "PlanarArxiv.ProjectedSchur.projected_schur_split",
+        "PlanarArxiv.PaperRelativeIndex.eventually_same_negative_index",
+        "PlanarArxiv.PaperRelativeIndex.isGreatest_negativeDimensions_galerkin",
+        "PlanarArxiv.PaperPositiveGap.exists_coercive_orthogonal_split",
+        "PlanarArxiv.SchurApproximation.tendsto_schur",
+        "PlanarArxiv.ReverseSchur.uniform_finrank_nonpositive_schur",
+        "PlanarArxiv.schur_square",
+        "PlanarArxiv.schur_kernel_iff",
+        "PlanarArxiv.schurKernelEquiv"
+      ]
+    },
+    {
+      "number": "A.1",
+      "kind": "assumption",
+      "labels": [
+        "def:simple-bubble"
+      ],
+      "start": 4972,
+      "end": 5004,
+      "status": "不计入命题数",
+      "scope_zh": "作为 A.2 的条件使用。",
+      "lean_files": [],
+      "selected_declarations": []
+    },
+    {
+      "number": "A.2",
+      "kind": "theorem",
+      "labels": [
+        "thm:necessary"
+      ],
+      "start": 5010,
+      "end": 5036,
+      "status": "需修订（原文允许带符号尺度）",
+      "scope_zh": "按用户选定的 A.1 字面读法，δ_n 可取负值。平方前因子不定号，负尺度使尾部环域为空且 1/δ_n 没有通常的实对数。原有 A.2 代码仅核验正尺度版本。",
+      "lean_files": [
+        "SignedScaleAudit.lean",
+        "NecessaryOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.SignedScale.prefactors_neg",
+        "PlanarArxiv.SignedScale.tail_integral_eq_zero",
+        "PlanarArxiv.SignedScale.no_real_log_inverse",
+        "RadialPower.LocalDefects.original_necessary_ratio_masses_heights"
+      ]
+    },
+    {
+      "number": "A.3",
+      "kind": "lemma",
+      "labels": [
+        "lem:energy-boundary-average"
+      ],
+      "start": 5094,
+      "end": 5116,
+      "status": "原假设下完整",
+      "scope_zh": "已从经典正解和原文的能量界推出两个分量的圆周平均估计，含固定物理半径、常数与尾部量词。",
+      "lean_files": [
+        "PaperClassicalPotential.lean",
+        "PaperEnergyBoundary.lean",
+        "EnergyBoundaryOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.Regularity.energy_relative_boundary_averages"
+      ]
+    },
+    {
+      "number": "B.1",
+      "kind": "proposition",
+      "labels": [
+        "prop:profile-endpoints"
+      ],
+      "start": 5141,
+      "end": 5173,
+      "status": "原假设下完整",
+      "scope_zh": "射击族在两个指数比端点的局部 C² 极限、质量、对数项及尾部估计。",
+      "lean_files": [
+        "ProfileEndpointsOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "RadialShooting.ProfileEndpoints.original_profile_endpoints"
+      ]
+    },
+    {
+      "number": "C.1",
+      "kind": "proposition",
+      "labels": [
+        "prop:disk-radial-all-exponents",
+        "lem:disk-all-positive-symmetry"
+      ],
+      "start": 5222,
+      "end": 5235,
+      "status": "原假设下完整",
+      "scope_zh": "在单位圆盘上构造正解；所有正解在闭圆盘相同，径向严格递减且取得实际最小能量。",
+      "lean_files": [
+        "ArxivDisk.lean",
+        "DiskDirichletComplete.lean",
+        "DiskAllPositiveOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.disk_solution"
+      ]
+    },
+    {
+      "number": "C.2",
+      "kind": "corollary",
+      "labels": [
+        "prop:disk-all-path-energy",
+        "prop:disk-source-concentration"
+      ],
+      "start": 5255,
+      "end": 5283,
+      "status": "原假设下完整",
+      "scope_zh": "任意指数路径的能量率、两种能量测度及归一化源的弱极限，径向闭区间 [ρ,1] 上的 C¹ 外场，以及端点通量、能量与峰高。另一端由交换两个分量得到。",
+      "lean_files": [
+        "ArxivDiskLimits.lean",
+        "ArxivDisk.lean",
+        "DiskAllPathEnergyOriginalStatement.lean",
+        "DiskSourceConcentration.lean"
+      ],
+      "selected_declarations": [
+        "PlanarPDE.DiskAllPath.original_disk_all_path_energy",
+        "PlanarArxiv.disk_sources_and_outer",
+        "PlanarArxiv.disk_radial_endpoint_flux"
+      ]
+    },
+    {
+      "number": "C.3",
+      "kind": "proposition",
+      "labels": [
+        "cor:disk-bounded-peak-criterion"
+      ],
+      "start": 5299,
+      "end": 5315,
+      "status": "原假设下完整",
+      "scope_zh": "单位圆盘上峰值的双边估计、有界判据及闭圆环上的 C² 控制。",
+      "lean_files": [
+        "DiskBoundedPeakOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarPDE.DiskAllPath.original_disk_bounded_peak_criterion"
+      ]
+    },
+    {
+      "number": "C.4",
+      "kind": "proposition",
+      "labels": [
+        "prop:disk-endpoint-actual-inner"
+      ],
+      "start": 5376,
+      "end": 5409,
+      "status": "原假设下完整",
+      "scope_zh": "对于同一条端点指数路径证明第一分量中心值趋于 1，以及第二分量峰高、内轮廓和源项的端点分类。",
+      "lean_files": [
+        "ArxivDisk.lean",
+        "DiskEndpointInnerActualPathOriginalStatement.lean"
+      ],
+      "selected_declarations": [
+        "PlanarArxiv.disk_endpoint"
+      ]
+    }
+  ]
+}

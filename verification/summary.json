@@ -1,0 +1,24 @@
+{
+  "verified_claims": 68,
+  "numbered_claims": 69,
+  "revision_required": [
+    "A.2"
+  ],
+  "body_scale_convention": {
+    "items": [
+      "5.12",
+      "5.13"
+    ],
+    "scale": "positive blow-up scale"
+  },
+  "source_manuscript_sha256": "231eb6aa86f5876aad33a315f9e69521cad4582208256b68f6f75a036603e944",
+  "main": {
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "native_R56": {
+    "toolchain": "leanprover/lean4:v4.36.0-rc2",
+    "mathlib": "1d2d28f3e26701df896ceae6d5f96e5fb8be4519"
+  },
+  "latest_main_build": "Build completed successfully (13610 jobs)."
+}

@@ -1,0 +1,72 @@
+OAI integration / OAI 接入说明
+
+Repository / 来源: https://github.com/openai/math
+Pinned commit / 固定版本: 3344da59991ed94f9ba711217b29c1d760badfa6
+License / 许可证: Apache-2.0 (see LICENSE)
+Upstream / 上游: Lean 4.34.1
+Project target / 项目目标: Lean 4.33.1
+
+PaperOAIHalfBallExtension
+
+1. planar_halfball_C1_extension:
+   Extends an existing C1 function on a planar closed half-ball of radius r
+   to a global C1 function, agreeing on the closed half-ball of radius r/2.
+   将半径 r 的二维闭半球上已经成立的 C1 函数延拓为全空间 C1 函数，
+   在半径 r/2 的闭半球上保持原值。
+
+2. actual_second_witness_ambient_C1:
+   Combines the actual W2p second-witness representative, p > 2, with that
+   extension. The function and gradient retain their almost-everywhere
+   equality with the original Sobolev witness, and the within-derivative
+   agrees on the closed half-ball.
+   将真实 W2p 二阶弱导数见证（p > 2）的代表元与上述延拓组合；
+   保留函数及梯度与原 Sobolev 见证的几乎处处一致性，并保留闭半球上的域内导数。
+
+3. actual_second_witness_ambient_gradient:
+   The same construction identifies the ambient Frechet derivative with
+   the continuous representative of the original weak gradient, including
+   the flat boundary, using uniqueness of derivatives within the half-ball.
+   利用半球上的域内导数唯一性，将全空间 Frechet 导数与原弱梯度的连续代表元
+   识别为同一个对象，包含平坦边界。
+
+Attribution / 分工:
+   Archon: the separately checked secondWitnessAtExponent_closedHalfBall_representative
+   in PaperC2HalfBallRepresentative, based on the actual R56 Sobolev witnesses.
+   OAI: Halfspace.Extension.Ball and its finite-order extension dependencies.
+   Codex OAI agent: source port, dependency closure, the three composition
+   proofs, compilation and axiom/kernel verification machinery.
+   Archon：基于真实 R56 Sobolev 见证的闭半球代表元定理；
+   OAI：半空间有限阶延拓构造及其依赖；
+   Codex OAI 智能体：版本移植、依赖闭包、三个组合证明及编译/公理/内核核验。
+
+PaperOAINormalJet
+
+planar_boundary_laplacian_lift:
+   For 0 < alpha < 1, R > 0, continuous compactly supported half-space
+   Holder data f, constructs a compactly supported global C2 function W
+   with Holder Hessian, W = 0 and DW = 0 on the flat boundary, and
+   Laplacian W = f on that boundary. The constant is chosen before f and H.
+   对 0 < alpha < 1、R > 0 及半空间上具有 Holder 控制的紧支撑连续数据 f，
+   构造全空间紧支撑 C2 函数 W，其 Hessian 具有 Holder 控制，平坦边界上
+   W = 0、DW = 0、Laplacian W = f；常数在选择 f 和 H 之前固定。
+
+Attribution / 分工:
+   OAI: EvenHolder and Boundary.Jet.Lift construct the even extension and
+   normal second-order jet. Codex specializes and composes these APIs in Fin 2.
+   OAI：偶延拓及法向二阶 jet 构造；Codex：在 Fin 2 中专门化并组合 API。
+
+Scope / 范围:
+   These are regularity extension and normal-jet lifting results. They do
+   not establish a new quantitative Dirichlet Schauder estimate from a
+   weak PDE solution. The m >= 3 Poisson inverse is not applied in dimension 2.
+   这些结果是已知正则性的延拓和法向二阶 jet 提升，并未从弱 PDE 解推出新的
+   定量 Dirichlet Schauder 估计；没有将要求 m >= 3 的 Poisson 逆直接套用于二维。
+   Infrastructure results do not increase the manuscript coverage count.
+   基础设施结果不直接增加论文命题的通过计数。
+
+Verification status / 验证状态:
+   The machine-readable manifest is authoritative. A module is included
+   only after warningAsError compilation, axiom whitelist checking, and
+   successful kernel replay, with exact source/object hashes.
+   以机器可读 manifest 为准：只纳入完成 warningAsError 编译、公理白名单、
+   内核重放且源码与对象文件哈希一致的模块。

@@ -1,0 +1,6 @@
+import FiniteExpansionFiniteCoefficientSmooth
+
+#print axioms RadialPower.finiteMomentMap_joint_contDiffAt_local
+#print axioms RadialPower.ExpansionParameterInterval.uniform_coefficient_fixed_order_smooth
+#print axioms RadialPower.ExpansionParameterInterval.uniform_coefficient_fixed_order_smooth_p
+#print axioms RadialPower.entireCoefficientMap_contDiffAt

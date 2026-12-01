@@ -1,0 +1,937 @@
+{
+  "archive_sha256": "9e3c7cc5f59c9933ffd585f23b3f55e399474f6743af8ef312c7517a991ba2d8",
+  "files": {
+    "PDELib/Elliptic/MaximumPrinciple.lean": {
+      "source": "PDELib/Elliptic/MaximumPrinciple.lean",
+      "sha256": "a633bc94608d217633951b27532b3d1fe3646c29616375538e7cfc5285b70f2f",
+      "edits": [
+        [
+          0,
+          2,
+          []
+        ],
+        [
+          4,
+          8,
+          [
+            "import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum",
+            "import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian",
+            "import Mathlib.Topology.Semicontinuity.Basic",
+            "import Mathlib.Tactic.Linarith"
+          ]
+        ],
+        [
+          9,
+          10,
+          [
+            "section"
+          ]
+        ],
+        [
+          11,
+          12,
+          [
+            "open DifferentialGeometry.Analysis"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELib/Elliptic/HarmonicComparison.lean": {
+      "source": "PDELib/Elliptic/HarmonicComparison.lean",
+      "sha256": "3ed40085c956910e329fac9038921553fb70bbdc05189becdca2e2350c95e9f8",
+      "edits": [
+        [
+          0,
+          5,
+          [
+            "import PDELib.Elliptic.MaximumPrinciple",
+            "import Mathlib.Analysis.InnerProductSpace.Harmonic.HarmonicContOnCl",
+            "import Mathlib.Tactic"
+          ]
+        ],
+        [
+          15,
+          16,
+          [
+            "noncomputable section"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR4/Elliptic/DomainPerron.lean": {
+      "source": "PDELibNextR4/Elliptic/DomainPerron.lean",
+      "sha256": "b311054167d593a008d03ff492d9bdafb80aa8e75632a43011972cc279cfa3fb",
+      "edits": [
+        [
+          0,
+          2,
+          [
+            "import PDELib.Elliptic.HarmonicComparison"
+          ]
+        ],
+        [
+          6,
+          7,
+          [
+            "noncomputable section"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR4/Elliptic/PerronBarrier.lean": {
+      "source": "PDELibNextR4/Elliptic/PerronBarrier.lean",
+      "sha256": "25a0152782a639562c7293486465b563e7b1902f702b7553098506d177d9c9ca",
+      "edits": [
+        [
+          0,
+          2,
+          [
+            "import PDELibNextR4.Elliptic.DomainPerron"
+          ]
+        ],
+        [
+          7,
+          8,
+          [
+            "noncomputable section"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR4/Elliptic/PerronReplacement.lean": {
+      "source": "PDELibNextR4/Elliptic/PerronReplacement.lean",
+      "sha256": "d3968f4a4d7306d567d0c5d01223fc8104ba729829f2e91f6cd357b485e49ff6",
+      "edits": [
+        [
+          0,
+          3,
+          [
+            "import PDELibNextR4.Elliptic.PerronBarrier",
+            "import Mathlib.Topology.Piecewise"
+          ]
+        ],
+        [
+          9,
+          10,
+          [
+            "noncomputable section"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR4/Elliptic/PerronCountable.lean": {
+      "source": "PDELibNextR4/Elliptic/PerronCountable.lean",
+      "sha256": "dd57cf3004dd8ccbfe3792e14dcaf43ca55ef2ae06d1a2e0c87c614bd2713a51",
+      "edits": [
+        [
+          0,
+          3,
+          [
+            "import Mathlib.Topology.Compactness.Lindelof",
+            "import Mathlib.Topology.Instances.Real.Lemmas"
+          ]
+        ],
+        [
+          7,
+          8,
+          [
+            "noncomputable section"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR4/Elliptic/PerronSequence.lean": {
+      "source": "PDELibNextR4/Elliptic/PerronSequence.lean",
+      "sha256": "28807293b9dd9750f8af450bd39faf335ebe2a6eef53856608ef1e29240ed255",
+      "edits": [
+        [
+          0,
+          3,
+          [
+            "import PDELibNextR4.Elliptic.PerronReplacement",
+            "import PDELibNextR4.Elliptic.PerronCountable"
+          ]
+        ],
+        [
+          8,
+          9,
+          [
+            "noncomputable section"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELib/Elliptic/DiskDirichlet.lean": {
+      "source": "PDELib/Elliptic/DiskDirichlet.lean",
+      "sha256": "e036b18ac13fd0a116bd57f2a140cdd7466e08a0a3cf7122afd6c3834dc0a1d3",
+      "edits": [
+        [
+          0,
+          5,
+          [
+            "import Mathlib.Analysis.Complex.Harmonic.Poisson",
+            "import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions",
+            "import Mathlib.Tactic"
+          ]
+        ],
+        [
+          15,
+          16,
+          [
+            "noncomputable section"
+          ]
+        ],
+        [
+          39,
+          40,
+          [
+            "    (c := (0 : ℂ)) (w := w) hw"
+          ]
+        ],
+        [
+          45,
+          46,
+          [
+            "  simp only [solution, if_pos hw]"
+          ]
+        ],
+        [
+          62,
+          63,
+          [
+            "  have _outside (x : ℂ) (hx : x ∈ D) : x ∈ (sphere (0 : ℂ) |(1 : ℝ)|)ᶜ := by"
+          ]
+        ],
+        [
+          66,
+          67,
+          [
+            "  · exact (hana z hz).harmonicAt_re"
+          ]
+        ],
+        [
+          68,
+          70,
+          [
+            "    simp only [solution, if_pos hw, poissonKernel_eq_re_herglotzRieszKernel]",
+            "    exact (re_circleAverage_herglotzRieszKernel_smul (hg.circleIntegrable (by norm_num)) hw).symm"
+          ]
+        ],
+        [
+          79,
+          80,
+          [
+            "  rw [solution, if_pos hw]"
+          ]
+        ],
+        [
+          160,
+          161,
+          [
+            "  · rw [solution, if_pos hi, ← hv.circleAverage_poissonKernel_smul hi]"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR4/Elliptic/PerronPoissonLimit.lean": {
+      "source": "PDELibNextR4/Elliptic/PerronPoissonLimit.lean",
+      "sha256": "365b04c115a9e1b8186540525a8eb8f76aa0b0f32f9ee340304d9be5213534a7",
+      "edits": [
+        [
+          0,
+          3,
+          [
+            "import PDELib.Elliptic.DiskDirichlet",
+            "import Mathlib.MeasureTheory.Integral.DominatedConvergence"
+          ]
+        ],
+        [
+          8,
+          9,
+          [
+            "noncomputable section"
+          ]
+        ],
+        [
+          23,
+          24,
+          [
+            "  have _outside (z : ℂ) (hz : z ∈ D) : z ∉ sphere (0 : ℂ) |(1 : ℝ)| := by"
+          ]
+        ],
+        [
+          28,
+          29,
+          [
+            "    (ha x hx).harmonicAt_re"
+          ]
+        ],
+        [
+          31,
+          32,
+          [
+            "  exact (re_circleAverage_herglotzRieszKernel_smul h hz).symm"
+          ]
+        ],
+        [
+          60,
+          61,
+          [
+            "        (c := (0:ℂ)) (w := w) hw)"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR2/Elliptic/ConformalDirichlet.lean": {
+      "source": "PDELibNextR2/Elliptic/ConformalDirichlet.lean",
+      "sha256": "539487dd597ea6fa78c6b27635ca5238fe2f66482a5c68556757b1f4c6d91b86",
+      "edits": [
+        [
+          0,
+          4,
+          [
+            "import PDELib.Elliptic.DiskDirichlet",
+            "import Mathlib.Analysis.Complex.Harmonic.Analytic",
+            "import Mathlib.Topology.OpenPartialHomeomorph.Basic"
+          ]
+        ],
+        [
+          9,
+          10,
+          [
+            "noncomputable section"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR4/Elliptic/PerronBall.lean": {
+      "source": "PDELibNextR4/Elliptic/PerronBall.lean",
+      "sha256": "f281204e3bf5699a081d4f5be38de97b43b96149dbb08bc077416aeb589347fc",
+      "edits": [
+        [
+          0,
+          3,
+          [
+            "import PDELibNextR4.Elliptic.PerronPoissonLimit",
+            "import PDELibNextR2.Elliptic.ConformalDirichlet"
+          ]
+        ],
+        [
+          7,
+          8,
+          [
+            "noncomputable section"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR4/Elliptic/PerronInterior.lean": {
+      "source": "PDELibNextR4/Elliptic/PerronInterior.lean",
+      "sha256": "b08698d2470f0b8bce0c8be15f22f3c7052d4c97af44c18b76c4f3c2d56f29d0",
+      "edits": [
+        [
+          0,
+          3,
+          [
+            "import PDELibNextR4.Elliptic.PerronSequence",
+            "import PDELibNextR4.Elliptic.PerronBall"
+          ]
+        ],
+        [
+          9,
+          10,
+          [
+            "noncomputable section"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR4/Elliptic/PerronRegular.lean": {
+      "source": "PDELibNextR4/Elliptic/PerronRegular.lean",
+      "sha256": "fa5226a8af53af827e4ff7f5bf0c707faefae1283f5bb2db31893488feb6206f",
+      "edits": [
+        [
+          0,
+          2,
+          [
+            "import PDELibNextR4.Elliptic.PerronInterior"
+          ]
+        ],
+        [
+          8,
+          9,
+          [
+            "noncomputable section"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR4/Elliptic/ExteriorBallGeometry.lean": {
+      "source": "PDELibNextR4/Elliptic/ExteriorBallGeometry.lean",
+      "sha256": "b3acbf05130079c0ba1b8cb24e91a532666ed14e61be90938ca15b961cbe6ebb",
+      "edits": [
+        [
+          0,
+          3,
+          [
+            "import Mathlib.Analysis.InnerProductSpace.Basic",
+            "import Mathlib.Tactic"
+          ]
+        ],
+        [
+          5,
+          6,
+          [
+            "noncomputable section"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR4/Elliptic/ExteriorDiskBarrier.lean": {
+      "source": "PDELibNextR4/Elliptic/ExteriorDiskBarrier.lean",
+      "sha256": "5aa2c81f5b2b3d1f9095084ef4bdcdd59e2837869b07664c6f23eeef82b03471",
+      "edits": [
+        [
+          0,
+          4,
+          [
+            "import PDELibNextR4.Elliptic.PerronBarrier",
+            "import PDELibNextR4.Elliptic.ExteriorBallGeometry",
+            "import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions"
+          ]
+        ],
+        [
+          6,
+          7,
+          [
+            "noncomputable section"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR4/Elliptic/PerronExteriorDirichlet.lean": {
+      "source": "PDELibNextR4/Elliptic/PerronExteriorDirichlet.lean",
+      "sha256": "c28859270891dd203a80c7e72c5ffe0b30c5160fa35de55ce593739c70ce9245",
+      "edits": [
+        [
+          0,
+          3,
+          [
+            "import PDELibNextR4.Elliptic.PerronRegular",
+            "import PDELibNextR4.Elliptic.ExteriorDiskBarrier"
+          ]
+        ],
+        [
+          5,
+          6,
+          [
+            "noncomputable section"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibBubble/Disk.lean": {
+      "source": "PDELibBubble/Disk.lean",
+      "sha256": "d96b936243f6f1d481e34201ffbc42eb032fabbd817f05d599ee659350ce3a63",
+      "edits": [
+        [
+          28,
+          31,
+          [
+            "  convert (hasDerivAt_const x (2*Real.log (1+a))).sub ((h.log hp.ne').const_mul 2) using 1 <;> first | rfl | (simp [radiusSq,id,Pi.add_apply,Pi.pow_apply]; ring)"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR7/Bubble/MovingProjection.lean": {
+      "source": "PDELibNextR7/Bubble/MovingProjection.lean",
+      "sha256": "1de6cd4fa9a5d350bfca26ea65616a2d1eee3b2b3699f89fe8db4bad12aed79b",
+      "edits": [
+        [
+          172,
+          177,
+          [
+            "  convert hh using 1 <;> first | rfl | (simp [id,Pi.div_apply,Pi.pow_apply]; field_simp; ring)"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR8/Bubble/HarmonicLift.lean": {
+      "source": "PDELibNextR8/Bubble/HarmonicLift.lean",
+      "sha256": "2cb35c778a7f324d9fa4d7585124861c226955143d20329dba7a8cb2904b0cf3",
+      "edits": [],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR8/Bubble/HarmonicCenter.lean": {
+      "source": "PDELibNextR8/Bubble/HarmonicCenter.lean",
+      "sha256": "a62e867beae7cc9b8c8fdff4e4f4b0db65e645c0f80de0f2693c857c7884e4f0",
+      "edits": [
+        [
+          263,
+          264,
+          [
+            "  simp only [regularFunction,dif_pos hc]"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR9/Bubble/HarmonicCenterC1.lean": {
+      "source": "PDELibNextR9/Bubble/HarmonicCenterC1.lean",
+      "sha256": "305f9495a1b66aafa0993b4b57eeaf73e6a14b75eda346a288d72d34a666d156",
+      "edits": [],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR23/Bubble/HarmonicCenterSecondData.lean": {
+      "source": "PDELibNextR23/Bubble/HarmonicCenterSecondData.lean",
+      "sha256": "5a011b9fea7b633c6e1217fc885bc2422290a932b7f9913a05094b85db221403",
+      "edits": [],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR23/Bubble/HarmonicCenterSecond.lean": {
+      "source": "PDELibNextR23/Bubble/HarmonicCenterSecond.lean",
+      "sha256": "63315cf26792991f9647eefc9fa8ce807825e2a83bec6c5f2ed8effad5a1c198",
+      "edits": [],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR23/Bubble/HarmonicCenterC2.lean": {
+      "source": "PDELibNextR23/Bubble/HarmonicCenterC2.lean",
+      "sha256": "75280f6adf5d9a3d869377d084894fca1e4df29e95c4ef92329f5f1da72e8854",
+      "edits": [],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR7/Bubble/ProjectionEquation.lean": {
+      "source": "PDELibNextR7/Bubble/ProjectionEquation.lean",
+      "sha256": "106325a2400c111c0f28bf4e88acb451c477d97d502a3520f28c4825c1e6ca36",
+      "edits": [
+        [
+          31,
+          32,
+          [
+            "  convert h using 1 <;> try rfl"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR7/Bubble/ProjectionResidual.lean": {
+      "source": "PDELibNextR7/Bubble/ProjectionResidual.lean",
+      "sha256": "e3dabc3539592a8b587b928bfe1489515c5b2135199d040790bd4312360805bd",
+      "edits": [],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR7/Bubble/ProjectionResidualBounds.lean": {
+      "source": "PDELibNextR7/Bubble/ProjectionResidualBounds.lean",
+      "sha256": "fc9b75d51388f0f870c8b070eaef61c3cd55fa5d9592c6ff2743c37d774daad4",
+      "edits": [
+        [
+          51,
+          56,
+          [
+            "    simpa only [abs_of_pos hr] using continuousOn_herglotzRieszKernel_sphere hwball"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR24/Bubble/HarmonicSpatialDerivative.lean": {
+      "source": "PDELibNextR24/Bubble/HarmonicSpatialDerivative.lean",
+      "sha256": "1aeb18991bfecbed30f783d9374014506494619d0c9f63b3fac999c419b393cf",
+      "edits": [],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR24/Bubble/HarmonicDiagonal.lean": {
+      "source": "PDELibNextR24/Bubble/HarmonicDiagonal.lean",
+      "sha256": "f155dc9050c5c00713e3f807569761fb48c4af493fca26e89f9984f8a627b6c3",
+      "edits": [
+        [
+          163,
+          168,
+          [
+            "  convert E using 1 <;> try rfl",
+            "  ext h",
+            "  simp [matchingLoad,diagonal,smul_eq_mul]",
+            "  ring"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR24/Bubble/HarmonicMixedRegularity.lean": {
+      "source": "PDELibNextR24/Bubble/HarmonicMixedRegularity.lean",
+      "sha256": "5c6ae5c2be65bd5503e91fbc001e542ccf0cca43dbbbe167beb0e7e415198521",
+      "edits": [],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR25/Bubble/HarmonicDiagonalC1.lean": {
+      "source": "PDELibNextR25/Bubble/HarmonicDiagonalC1.lean",
+      "sha256": "23ee85e41607c8fbd1497e7ec6e089db133b895a53d6074aae32545cdd146bb6",
+      "edits": [],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR25/Bubble/HarmonicSpatialSecond.lean": {
+      "source": "PDELibNextR25/Bubble/HarmonicSpatialSecond.lean",
+      "sha256": "880fb5759f45411f3afa8a2a72ccd989663a3f5a13570d86e804851f045b270c",
+      "edits": [],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR25/Bubble/HarmonicSecondRegularity.lean": {
+      "source": "PDELibNextR25/Bubble/HarmonicSecondRegularity.lean",
+      "sha256": "fabf0c6c39fb6faf0fafd3eefc7b169fb0126a8e81d5745d1ea28ec9ccb5466b",
+      "edits": [],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR25/Bubble/HarmonicJointRegularity.lean": {
+      "source": "PDELibNextR25/Bubble/HarmonicJointRegularity.lean",
+      "sha256": "e05a2c2542a43b11635edca960e726c14d51e861b0e91227e63952c6ac4f3be1",
+      "edits": [],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR25/Bubble/PlanarGreenRobin.lean": {
+      "source": "PDELibNextR25/Bubble/PlanarGreenRobin.lean",
+      "sha256": "2f6b8e883b66a3438886470a43370e4cab4c2981615fafeb8154efa7684a5e71",
+      "edits": [],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR25/Bubble/HarmonicDiagonalC2.lean": {
+      "source": "PDELibNextR25/Bubble/HarmonicDiagonalC2.lean",
+      "sha256": "e90b2919c6529cf4ce37b8bbe98e4eac8ad72f898c08e8ade3eb73ea6253b437",
+      "edits": [],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "PDELibNextR25/Bubble/PlanarGreenDistribution.lean": {
+      "source": "PDELibNextR25/Bubble/PlanarGreenDistribution.lean",
+      "sha256": "8996622e26a0887ceb1f3e48181682d86505e155040cf397303ceccef85b5931",
+      "edits": [
+        [
+          1,
+          3,
+          [
+            "import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Distribution",
+            "import DifferentialGeometry.Analysis.Integration.Integral.Laplacian"
+          ]
+        ],
+        [
+          21,
+          22,
+          [
+            "open DifferentialGeometry.Analysis"
+          ]
+        ]
+      ],
+      "newline": "\r\n",
+      "trailing_newline": "\r\n",
+      "bom": false
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/Embedding.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/Embedding.lean",
+      "sha256": "e45ce4120cba5f375f83b5812a9fc6f9cdc03cb00723c416a042059a1cc66284"
+    },
+    "native-R56/PDELib/FunctionSpaces/WeakDerivative/Identity.lean": {
+      "source": "PDELib/FunctionSpaces/WeakDerivative/Identity.lean",
+      "sha256": "63fcbecfa75b814c7887f5c2a223abf35f2799e1598952d2e02422d8b55e64e4"
+    },
+    "native-R56/PDELib/FunctionSpaces/WeakDerivative/Algebra.lean": {
+      "source": "PDELib/FunctionSpaces/WeakDerivative/Algebra.lean",
+      "sha256": "dbf6e873c92b90131bef4829ebc3e8fa7485568049827aaeb2a2e786c70a2a25"
+    },
+    "native-R56/PDELib/FunctionSpaces/WeakDerivative/Basic.lean": {
+      "source": "PDELib/FunctionSpaces/WeakDerivative/Basic.lean",
+      "sha256": "66381d0a9c5b2f7cb374ff148fda10c79d8caf0dbd283e54a4f48bcc2c68e9a5"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/Definitions.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/Definitions.lean",
+      "sha256": "d55a5e37f31706b87c55f12362a2d03e3f019d5a3406fc03205d6b9668fae992"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/Basic.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/Basic.lean",
+      "sha256": "a338ec073b4ff5008a69324969d8c6b7c4da9cf26e903e90a6cc2a3440f5d872"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/Algebra.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/Algebra.lean",
+      "sha256": "d8a0d8367178a3d0e1d46f06048a2b17afc18a7b96061291f9638ef6100798c8"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/Complete.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/Complete.lean",
+      "sha256": "2cdd0102b08f56790b90843cbc9f39a5a362e4f78301196d1437693eda19015e"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/CompleteLp.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/CompleteLp.lean",
+      "sha256": "e030d76ce4258b4ba6aff8b8434d995b6a532bd566c29cea98ee0c48b5d7891a"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/Smooth.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/Smooth.lean",
+      "sha256": "c0e552979b02345d106117f68cff407e40871baeb87a30d28aa7dd9f6191ca1f"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/CompactDefinitions.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/CompactDefinitions.lean",
+      "sha256": "78381fe5da3a166b15b3fc391abec9240fe8296a1653897a4036585a73caaf41"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/ZeroTrace.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/ZeroTrace.lean",
+      "sha256": "420cc549eb4bdc4a5f0066bb30f033b0f943df75c7598aadbe8cbf0f68eba119"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/ZeroTraceLp.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/ZeroTraceLp.lean",
+      "sha256": "a90797e54941603d18fdc540d0a417d84144e17dc5d760ab33535fca801b0c7c"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/CriticalEmbedding.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/CriticalEmbedding.lean",
+      "sha256": "313add7e13ff833584bff237c3a90fb33e9770572cd69143ced88095af2859bb"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/CriticalInclusion.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/CriticalInclusion.lean",
+      "sha256": "3e9b477528db70278064cb6394d34269251e3a6f5c423d21dceb2c32fffcc781"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/CompactTranslation.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/CompactTranslation.lean",
+      "sha256": "3cb4d9867eae4e771ecc5ea7200f53035a25fd54f1d04d9038e13b3a1a40170f"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/CompactKernel.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/CompactKernel.lean",
+      "sha256": "450038b11c3a6d019e247652e0707c13e395e6c4619ddc27f20ecb3dde713bae"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/CompactConvolution.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/CompactConvolution.lean",
+      "sha256": "6477b66becdf14b721f4477cb974b36f35f4e75188a0934e89c0d327c7f20f51"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/CompactArzelaAscoli.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/CompactArzelaAscoli.lean",
+      "sha256": "6b37af7c51b669da5aeb707d3d4ee5d2cbd21e1a3b7334cde0e2af1f37fe7f2b"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/CompactCriterion.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/CompactCriterion.lean",
+      "sha256": "090576a6d1285fee693c9464862006957fb8a060de9cf1d4400f7b8e1a3c2f38"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/CompactEmbedding.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/CompactEmbedding.lean",
+      "sha256": "c9f67a4325fb18da4ee9b60e3eb5cd3c4a13d5652d257d7b84000d24ca4173ca"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/CompactOperator.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/CompactOperator.lean",
+      "sha256": "1c1b5a7600cdefcb0296779be68d1163b58ef22b789064942693d91cc870cf0d"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/SubcriticalCompactness.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/SubcriticalCompactness.lean",
+      "sha256": "d1f1c7f3942214add00084a92f93b70df8566ba00f325dc3da6cf5aeb70444ac"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/PlanarEmbedding.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/PlanarEmbedding.lean",
+      "sha256": "efdac32af8d38cfbaa48d643aaa8fb5a87205e0b30b1abe3cb46433d8da18b2e"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/DirichletGradient.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/DirichletGradient.lean",
+      "sha256": "ec9e81b907b6b41bed32ea5d5ebe8c885894895c24ec9dd3a7a936db95bb7331"
+    },
+    "native-R56/PDELib/FunctionSpaces/Sobolev/PlanarEnergy.lean": {
+      "source": "PDELib/FunctionSpaces/Sobolev/PlanarEnergy.lean",
+      "sha256": "caa75e544e55e12660a34700e92e4edd91ca58657fd429a2d252ac1db6721b95"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Weak/CalculusWeakDifference.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Weak/CalculusWeakDifference.lean",
+      "sha256": "bd64146b10eb3057035a79aeb8ec31189e6a1ce4471e7199a1bdb33ba40525b8"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/Difference.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/Difference.lean",
+      "sha256": "d097a8db2119ae410490cedd33a9cf938f401e5888e4a7c1adb3f0349d529d13"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/DifferenceBound.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/DifferenceBound.lean",
+      "sha256": "02822a425b09f914da7655c11a9d0ccdab2c5e852cc106be07041d39688f737c"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Green/Cutoff.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Green/Cutoff.lean",
+      "sha256": "599723a84eb179c31dd296148c6a50594dfff99c621b31bebd8dae364e7943d8"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Green/CutoffIntegral.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Green/CutoffIntegral.lean",
+      "sha256": "3e7ca72a8cd1086e957501480f12070198e5f2e3864694df4cf65b56fb34fbb5"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Green/GreenReal.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Green/GreenReal.lean",
+      "sha256": "ded03c709eef4a8ae0bc2567decc50d6c9cafc6412162af7ca923e3e96829306"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Green/TangentialFlux.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Green/TangentialFlux.lean",
+      "sha256": "8d98c2d1844b1ad7a122fb4975ad544d607984d063fa86debc66f790b83e5488"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Dirichlet/Boundary/Gradient.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Dirichlet/Boundary/Gradient.lean",
+      "sha256": "7fa9451c75314f90bbd6dcad391284169e6c808b832940fb3b5e19522d2db0cf"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Dirichlet/Boundary/Normal.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Dirichlet/Boundary/Normal.lean",
+      "sha256": "bcac4ad22d7f81a46095a1ff472701380e89c7aa107c425fb2cb281b4c51cd55"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Dirichlet/Derivative.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Dirichlet/Derivative.lean",
+      "sha256": "93f3e088a0161e23ada93270bc71a15337f2c3e6da249095e132a00a6196a68f"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Dirichlet/LevelSet.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Dirichlet/LevelSet.lean",
+      "sha256": "fe399b203bd5f2d7273bd8f58a92586ae5ec9f438bf7e68e5db493de1a22df20"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Green/RegularBoundary.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Green/RegularBoundary.lean",
+      "sha256": "457bb54caf7e4fc5da3788fb0b033f5a8e932e79dbb8e15194838d7768f2445a"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Green/BoxGreen.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Green/BoxGreen.lean",
+      "sha256": "6c168ae0739aa8a2d29ac91016b5f55ab01633614b8c6f7d9c26b9d8f521b658"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Variational/Poincare.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Variational/Poincare.lean",
+      "sha256": "592e91703164635d47169cdb6c77aeaa8919d39b83508a4804bffeb8ce37aa9b"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Variational/CellL2.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Variational/CellL2.lean",
+      "sha256": "3d1a00e455055a17b652cbd8ea52ff28710787c7bd78515d4daf1ce9e739fa46"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/L2.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/L2.lean",
+      "sha256": "311f5a597d9090e7bb3d55e00573b2dfa61fda31b49e1f78515536d62cad06ac"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/Pairing.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/Pairing.lean",
+      "sha256": "ec4e386a42f09dc28e8246c047aa7ee325f3038dd2c221b2861b64b16e659168"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/TestSupport.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/TestSupport.lean",
+      "sha256": "8820c8da1daa6f47ea34f323ce8b7f138bdb861ea175792b2bb1aa0d299dcb29"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/H1.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/H1.lean",
+      "sha256": "81b795aed7c0cd94b95dda1b457895f4bcad9d098a877e6d9cc78ab2c6f0609c"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Dirichlet/L2Coefficient.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Dirichlet/L2Coefficient.lean",
+      "sha256": "67e224822ef71cb63b0a37795a695c886f9e1e4078b0dd4fc8b528ce45ad1d4e"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/Multiplier.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/Multiplier.lean",
+      "sha256": "58edc01d588bc1435b98a27e952830ad48663f16b7596d6db077b3eb26fe3dc3"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/Cutoff.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/Cutoff.lean",
+      "sha256": "4706588c1e27fa5e8c89d576d00047e97024e0d425d2efdcf14275654d5186d0"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/Energy.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/Energy.lean",
+      "sha256": "fd99c0835b649397e69b20c2e4a3567939c5cc8aeddbc76160002f657103ab58"
+    },
+    "native-R56/PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/Coefficient.lean": {
+      "source": "PDELib/External/OpenAI/Analysis/PDE/Weak/Elliptic/Coefficient.lean",
+      "sha256": "6a0e4c937048be200ae72e353e9cd739a3317208a158af1a32f05b6efc2a9750"
+    },
+    "native-R56/PDELib/Operators/FiniteModeBounds.lean": {
+      "source": "PDELib/Operators/FiniteModeBounds.lean",
+      "sha256": "c014bb0bd1eff7d9c4278ca12b5ef3798392161b2fa5f5cd7c6857def12cbf0d"
+    },
+    "native-R56/PDELib/Variational/QuarticVariation.lean": {
+      "source": "PDELib/Variational/QuarticVariation.lean",
+      "sha256": "72b3f29eb07524a6a22a8a4a9de98c1c4a8193a0c62969d869c6ceca5b712d1e"
+    },
+    "native-R56/PDELib/Variational/QuarticExtremal.lean": {
+      "source": "PDELib/Variational/QuarticExtremal.lean",
+      "sha256": "194d61b2a7e8686032a87b6bce40341c33ceffb11020c573c56f3ba0e158709a"
+    },
+    "native-R56/PDELib/Operators/CompactEnergySpectrum.lean": {
+      "source": "PDELib/Operators/CompactEnergySpectrum.lean",
+      "sha256": "59354271dd594b7ebaafc0e94f3d2b811bd5cb13063548e237db7d33d1139762"
+    },
+    "notices/R56/PDELib/Operators/FiniteModeBounds.lean": {
+      "source": "PDELib/Operators/FiniteModeBounds.lean",
+      "sha256": "c014bb0bd1eff7d9c4278ca12b5ef3798392161b2fa5f5cd7c6857def12cbf0d"
+    }
+  }
+}

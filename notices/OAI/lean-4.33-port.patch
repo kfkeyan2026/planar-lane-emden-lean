@@ -1,0 +1,723 @@
+--- upstream/OAI/Analysis/PDE/Schauder/Calculus/Boundary/Reflection.lean
++++ port/OAI/Analysis/PDE/Schauder/Calculus/Boundary/Reflection.lean
+@@ -1,4 +1,4 @@
+-import OAI.Analysis.PDE.Schauder.Calculus.Schauder.Compact
++import Mathlib
+ import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+ 
+ /-! Reflection and the zero-trace Hölder extension at a flat boundary. -/
+@@ -67,11 +67,11 @@
+       |f x - f y| ≤ H * ‖x - y‖ ^ α) (x : E) :
+     |oddNormalExtension e f x| ≤ H * |inner ℝ e x| ^ α := by
+   by_cases hx : 0 ≤ inner ℝ e x
+-  · simpa only [oddNormalExtension, ite_eq_left hx] using halfspace_value_le_height e he f hH hzero hHolder x hx
++  · simpa only [oddNormalExtension, if_pos hx] using halfspace_value_le_height e he f hH hzero hHolder x hx
+   · have hr : 0 ≤ inner ℝ e (normalReflection e x) := by
+       rw [inner_normalReflection e x he]
+       linarith
+-    simpa only [oddNormalExtension, ite_eq_right hx, abs_neg, inner_normalReflection e x he] using
++    simpa only [oddNormalExtension, if_neg hx, abs_neg, inner_normalReflection e x he] using
+       halfspace_value_le_height e he f hH hzero hHolder (normalReflection e x) hr
+ 
+ omit [FiniteDimensional ℝ E] in
+@@ -100,7 +100,7 @@
+     have ht := abs_sub (oddNormalExtension e f a) (oddNormalExtension e f b)
+     linarith
+   by_cases hx : 0 ≤ inner ℝ e x <;> by_cases hy : 0 ≤ inner ℝ e y
+-  · simp only [oddNormalExtension, ite_eq_left hx, ite_eq_left hy]
++  · simp only [oddNormalExtension, if_pos hx, if_pos hy]
+     exact (hHolder x hx y hy).trans (by nlinarith [mul_nonneg hH (Real.rpow_nonneg (norm_nonneg (x-y)) α)])
+   · exact hcross x y hx (le_of_lt (lt_of_not_ge hy))
+   · simpa only [abs_sub_comm, norm_sub_rev] using hcross y x hy (le_of_lt (lt_of_not_ge hx))
+@@ -108,7 +108,7 @@
+     have hry : 0 ≤ inner ℝ e (normalReflection e y) := by rw [inner_normalReflection e y he]; linarith
+     have hh := hHolder (normalReflection e x) hrx (normalReflection e y) hry
+     rw [← map_sub, (normalReflection e).norm_map] at hh
+-    simp only [oddNormalExtension, ite_eq_right hx, ite_eq_right hy, neg_sub_neg, abs_sub_comm]
++    simp only [oddNormalExtension, if_neg hx, if_neg hy, neg_sub_neg, abs_sub_comm]
+     exact hh.trans (by nlinarith [mul_nonneg hH (Real.rpow_nonneg (norm_nonneg (x-y)) α)])
+ 
+ end OAI.Analysis.PDE.Schauder
+--- upstream/OAI/Analysis/PDE/Schauder/Calculus/Schauder/Cancellation.lean
++++ port/OAI/Analysis/PDE/Schauder/Calculus/Schauder/Cancellation.lean
+@@ -33,7 +33,7 @@
+       apply setIntegral_congr_fun (measurableSet_normAnnulus r R)
+       intro y hy
+       rw [newtonianEntry_coordinate i j y (norm_pos_iff.mp (hr.trans hy.1))]
+-      simp only [ite_eq_right hij, mul_zero, zero_add]
++      simp only [if_neg hij, mul_zero, zero_add]
+       ring
+     _ = 0 := by rw [integral_const_mul, annularMoment_offDiagonal _ r R i j hij, mul_zero]
+ 
+--- upstream/OAI/Analysis/PDE/Schauder/Calculus/Schauder/RadialFlux.lean
++++ port/OAI/Analysis/PDE/Schauder/Calculus/Schauder/RadialFlux.lean
+@@ -1,4 +1,6 @@
+ import OAI.Analysis.PDE.Schauder.Calculus.Schauder.PolarBall
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-! Exact one-dimensional flux integral for a smooth radial power. -/
+ 
+@@ -18,7 +20,7 @@
+   have hb := (((hasDerivAt_id t).pow 2).const_add s).rpow_const
+     (p := p - 1) (Or.inl (ne_of_gt (add_pos_of_pos_of_nonneg hs (sq_nonneg t))))
+   have h := (((hasDerivAt_id t).pow m).mul hb).const_mul (2 * p)
+-  convert h using 1
++  convert! h using 1
+   · funext q
+     dsimp [radialFlux]
+     ring
+--- upstream/OAI/Analysis/PDE/Schauder/Calculus/Schauder/RegularizedMass.lean
++++ port/OAI/Analysis/PDE/Schauder/Calculus/Schauder/RegularizedMass.lean
+@@ -59,7 +59,7 @@
+ theorem shiftedRadialHessian_ball_offDiagonal {m : ℕ} (p s R : ℝ) (i j : Fin m) (hij : i ≠ j) :
+     (∫ y in ball 0 R, shiftedRadialHessian p s y (EuclideanSpace.single i (1 : ℝ))
+       (EuclideanSpace.single j (1 : ℝ))) = 0 := by
+-  simp_rw [shiftedRadialHessian_coordinate, ite_eq_right hij, mul_zero, zero_add]
++  simp_rw [shiftedRadialHessian_coordinate, if_neg hij, mul_zero, zero_add]
+   exact ballMoment_offDiagonal (fun t => 4 * p * (p - 1) * (s + t ^ 2) ^ (p - 2)) R i j hij
+ 
+ theorem shiftedRadialHessian_trace {m : ℕ} (p s : ℝ) (y : EuclideanSpace ℝ (Fin m)) :
+--- upstream/OAI/Analysis/PDE/Schauder/Calculus/Schauder/DeltaMass.lean
++++ port/OAI/Analysis/PDE/Schauder/Calculus/Schauder/DeltaMass.lean
+@@ -45,7 +45,7 @@
+     apply ht'.congr'
+     filter_upwards [self_mem_nhdsWithin] with s hs
+     exact (shiftedRadialHessian_ball_mass hm _ hs hR.le i).symm
+-  · simp only [ite_eq_right hij]
++  · simp only [if_neg hij]
+     apply tendsto_const_nhds.congr'
+     exact Eventually.of_forall fun s => (shiftedRadialHessian_ball_offDiagonal _ s R i j hij).symm
+ 
+--- upstream/OAI/Analysis/PDE/Schauder/Calculus/Schauder/TruncationCancellation.lean
++++ port/OAI/Analysis/PDE/Schauder/Calculus/Schauder/TruncationCancellation.lean
+@@ -36,7 +36,7 @@
+   have hK (y : EuclideanSpace ℝ (Fin m)) : K (e y) = -K y := by
+     dsimp [K]
+     rw [truncatedNewtonianEntry_coordinate i j hr, truncatedNewtonianEntry_coordinate i j hr,
+-      radialCutoff_eq_of_norm_eq r (e.norm_map y), e.norm_map, hei, hej, ite_eq_right hij]
++      radialCutoff_eq_of_norm_eq r (e.norm_map y), e.norm_map, hei, hej, if_neg hij]
+     ring
+   have he := MeasureTheory.integral_comp e ((ball 0 R).indicator K)
+   have heq : (fun y => (ball 0 R).indicator K (e y)) = fun y => -((ball 0 R).indicator K y) := by
+--- upstream/OAI/Analysis/PDE/Schauder/Boundary/Jet/LiftData.lean
++++ port/OAI/Analysis/PDE/Schauder/Boundary/Jet/LiftData.lean
+@@ -25,7 +25,8 @@
+       HasFDerivAt (fderiv ℝ (fderiv ℝ S)) (fderiv ℝ (fderiv ℝ (fderiv ℝ S)) p) p := by
+   dsimp only
+   have hs := contDiffAt_regularizedTrace (OAI.Analysis.Normed.Function.Holder.HolderMap.value h) (OAI.Analysis.Normed.Function.Holder.HolderMap.value h).continuous p hp
+-  have hs1 := hs.fderiv_right (m := 2) (by norm_num)
++  have hs1 := hs.fderiv_right (m := 2)
++    (by exact WithTop.coe_le_coe.mpr le_top)
+   have hs2 := hs1.fderiv_right (m := 1) (by norm_num)
+   exact ⟨(hs.differentiableAt (by simp)).hasFDerivAt,
+     (hs1.differentiableAt (by norm_num)).hasFDerivAt,
+--- upstream/OAI/Analysis/PDE/Schauder/Calculus/Schauder/MollificationDerivatives.lean
++++ port/OAI/Analysis/PDE/Schauder/Calculus/Schauder/MollificationDerivatives.lean
+@@ -30,7 +30,8 @@
+   have hDf : ContDiff ℝ 1 (fderiv ℝ f) := hf.fderiv_right (by norm_num)
+   have hg : ContDiff ℝ 1 (fun y => fderiv ℝ f y w) := hDf.clm_apply contDiff_const
+   have hDU : ContDiff ℝ 1 (fderiv ℝ (smoothData φ f)) :=
+-    (contDiff_smoothData φ f hf.continuous).fderiv_right (by simp)
++    (contDiff_smoothData φ f hf.continuous).fderiv_right
++      (by exact WithTop.coe_le_coe.mpr le_top)
+   have he : (fun y => fderiv ℝ (smoothData φ f) y w) = smoothData φ (fun y => fderiv ℝ f y w) :=
+     funext (fun y => fderiv_smoothData φ f hf1 hfc y w)
+   rw [← fderiv_apply_const _ x w v (hDU.differentiable one_ne_zero x), he,
+--- upstream/OAI/Analysis/PDE/Schauder/Calculus/Schauder/SolutionCauchy.lean
++++ port/OAI/Analysis/PDE/Schauder/Calculus/Schauder/SolutionCauchy.lean
+@@ -38,7 +38,8 @@
+     obtain ⟨hholder, hsup, hL1⟩ := hdata k l
+     obtain ⟨hv, hg, hhess, hhessH⟩ := hc
+       (smoothData (standardMollifier m k) f) (smoothData (standardMollifier m l) f)
+-      ((contDiff_smoothData _ f hf).of_le (by simp)) ((contDiff_smoothData _ f hf).of_le (by simp))
++      ((contDiff_smoothData _ f hf).of_le (by exact WithTop.coe_le_coe.mpr le_top))
++      ((contDiff_smoothData _ f hf).of_le (by exact WithTop.coe_le_coe.mpr le_top))
+       (hasCompactSupport_smoothData _ f hfc) (hasCompactSupport_smoothData _ f hfc)
+       (s k + s l) (s k + s l) (s k + s l) (add_nonneg (hs k) (hs l)) (add_nonneg (hs k) (hs l)) (add_nonneg (hs k) (hs l))
+       hholder hsup hL1
+--- upstream/OAI/Analysis/PDE/Schauder/Calculus/Schauder/HolderSolution.lean
++++ port/OAI/Analysis/PDE/Schauder/Calculus/Schauder/HolderSolution.lean
+@@ -23,7 +23,8 @@
+   obtain ⟨J, hJb, hJ⟩ := exists_uniform_limit_of_pairwise_bound
+     (fun k => fderiv ℝ (fderiv ℝ (mollifiedNewtonianPotential f k))) r hrT (fun k l x => (hc k l).2.2.1 x)
+   have hs (k : ℕ) : ContDiff ℝ 2 (mollifiedNewtonianPotential f k) :=
+-    (contDiff_mollifiedNewtonianPotential (show 1 ≤ m by omega) f hf hfc k).of_le (by simp)
++    (contDiff_mollifiedNewtonianPotential (show 1 ≤ m by omega) f hf hfc k).of_le
++      (by exact WithTop.coe_le_coe.mpr le_top)
+   have hDf (x : EuclideanSpace ℝ (Fin m)) : HasFDerivAt (newtonianPotential f) (G x) x :=
+     hasFDerivAt_of_tendstoUniformly hG
+       (fun k x => ((hs k).differentiable (by norm_num) x).hasFDerivAt)
+@@ -76,7 +77,8 @@
+       (fderiv ℝ (fderiv ℝ (mollifiedNewtonianPotential f k)) x -
+         fderiv ℝ (fderiv ℝ (mollifiedNewtonianPotential f k)) y) i j
+     exact hentry.trans (hc (smoothData (standardMollifier m k) f)
+-      ((contDiff_smoothData _ f hf).of_le (by simp)) (hasCompactSupport_smoothData _ f hfc)
++      ((contDiff_smoothData _ f hf).of_le (by exact WithTop.coe_le_coe.mpr le_top))
++      (hasCompactSupport_smoothData _ f hfc)
+       H hH (smoothData_holder _ f hf hh) y x)
+   calc
+     _ ≤ ∑ i : Fin m, ∑ j : Fin m,
+--- upstream/OAI/Analysis/PDE/Schauder/Calculus/Schauder/PoissonHolder.lean
++++ port/OAI/Analysis/PDE/Schauder/Calculus/Schauder/PoissonHolder.lean
+@@ -23,7 +23,8 @@
+     exact clm_apply_tendsto (clm_apply_tendsto (hJ.tendsto_at x) (EuclideanSpace.single i 1)) (EuclideanSpace.single i 1)
+   have he (k : ℕ) : laplacian (mollifiedNewtonianPotential f k) x =
+       poissonNormalization m * smoothData (standardMollifier m k) f x :=
+-    laplacian_newtonianPotential hm _ ((contDiff_smoothData _ f hf).of_le (by simp))
++    laplacian_newtonianPotential hm _
++      ((contDiff_smoothData _ f hf).of_le (by exact WithTop.coe_le_coe.mpr le_top))
+       (hasCompactSupport_smoothData _ f hfc) x
+   simp only [he] at ht
+   exact tendsto_nhds_unique ht ((smoothData_tendsto f hf x).const_mul (poissonNormalization m))
+--- upstream/OAI/Analysis/PDE/Schauder/Calculus/Schauder/HolderBound.lean
++++ port/OAI/Analysis/PDE/Schauder/Calculus/Schauder/HolderBound.lean
+@@ -61,7 +61,8 @@
+       have his : (∫ z, |smoothData (standardMollifier m k) f z|) ≤ V * (2 * N) :=
+         integral_abs_le_of_support_ball _ hss hus
+       have hess := hb (smoothData (standardMollifier m k) f)
+-        ((contDiff_smoothData _ f hf).of_le (by simp)) (hasCompactSupport_smoothData _ f hfc)
++        ((contDiff_smoothData _ f hf).of_le (by exact WithTop.coe_le_coe.mpr le_top))
++        (hasCompactSupport_smoothData _ f hfc)
+         N (2 * N) (V * (2 * N)) hN (by positivity) (by positivity)
+         (smoothData_holder _ f hf hh) hus his x
+       exact (euclidean_bilinear_entry_le_norm _ i j).trans (hess.trans (by ring_nf; rfl))
+--- upstream/OAI/Analysis/Calculus/Quaternion/Algebra.lean
++++ port/OAI/Analysis/Calculus/Quaternion/Algebra.lean
+@@ -1,4 +1,6 @@
+ import Mathlib
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-! Algebraic quaternionic Hessian and current identities from
+ `sections/calculus.tex` and `sections/current.tex`.
+@@ -9,7 +11,7 @@
+ 
+ namespace OAI.Analysis.Calculus.Quaternion
+ 
+-open scoped Matrix
++open scoped Matrix _root_.Quaternion
+ 
+ noncomputable section
+ 
+@@ -50,11 +52,13 @@
+ 
+ theorem fourSlots_orthonormal (α β : Fin 4) :
+     (fourSlots α * star (fourSlots β)).re = if α = β then 1 else 0 := by
+-  fin_cases α <;> fin_cases β <;> norm_num [fourSlots, Quaternion.re_mul]
++  fin_cases α <;> fin_cases β <;>
++    norm_num [fourSlots, Quaternion.re_mul]
+ 
+ theorem threeSlots_orthonormal (α β : Fin 3) :
+     (threeSlots α * star (threeSlots β)).re = if α = β then 1 else 0 := by
+-  fin_cases α <;> fin_cases β <;> norm_num [threeSlots, Quaternion.re_mul]
++  fin_cases α <;> fin_cases β <;>
++    norm_num [threeSlots, Quaternion.re_mul]
+ 
+ theorem gradientMap_threeSlots {m : Type*} (ξ : m × Fin 3 → ℝ) (a : m) :
+     gradientMap threeSlots ξ a = ⟨ξ (a, 0), ξ (a, 1), ξ (a, 2), 0⟩ := by
+--- upstream/OAI/LinearAlgebra/Moore/Basic.lean
++++ port/OAI/LinearAlgebra/Moore/Basic.lean
+@@ -10,6 +10,7 @@
+ namespace OAI.LinearAlgebra.Moore
+ 
+ open Matrix
++open scoped Quaternion
+ 
+ /-- Standard faithful complex representation of the real quaternions. -/
+ def quaternionMatrix (q : Quaternion ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+--- upstream/OAI/LinearAlgebra/Moore/Rank/One.lean
++++ port/OAI/LinearAlgebra/Moore/Rank/One.lean
+@@ -3,9 +3,11 @@
+ 
+ /-! Rank-one affineness of the signed quaternionic determinant polynomial. -/
+ 
++noncomputable section
+ namespace OAI.LinearAlgebra.Moore
+ 
+ open Matrix
++open scoped Quaternion
+ 
+ /-- A product is affine in a perturbation supported at at most one factor. -/
+ theorem prod_affine_of_sparse {I R : Type*} [Fintype I] [DecidableEq I]
+--- upstream/OAI/Analysis/PDE/Dirichlet/Quaternion.lean
++++ port/OAI/Analysis/PDE/Dirichlet/Quaternion.lean
+@@ -1,10 +1,12 @@
+ import OAI.Analysis.PDE.Dirichlet.Hessian
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ noncomputable section
+ namespace OAI.Analysis.PDE.Dirichlet
+ 
+ open OAI.Analysis.Calculus.Quaternion
+-open scoped Matrix MatrixOrder
++open scoped Matrix MatrixOrder _root_.Quaternion
+ 
+ /-- The quaternion-valued quadratic form, with multiplication order fixed. -/
+ def quaternionForm {m : ℕ} (A : Matrix (Fin m) (Fin m) (Quaternion ℝ))
+--- upstream/OAI/LinearAlgebra/Moore/Form.lean
++++ port/OAI/LinearAlgebra/Moore/Form.lean
+@@ -7,7 +7,7 @@
+ 
+ namespace OAI.LinearAlgebra.Moore
+ 
+-open scoped MatrixOrder ComplexOrder
++open scoped MatrixOrder ComplexOrder _root_.Quaternion
+ open Matrix OAI.Analysis.PDE.Dirichlet OAI.Analysis.Calculus.Quaternion
+ 
+ /-- The first column of the complex representation identifies a quaternion vector with
+@@ -78,9 +78,7 @@
+ theorem hermitian_quadratic_im {ι : Type*} [Fintype ι]
+     {A : Matrix ι ι ℂ} (hA : A.IsHermitian) (v : ι → ℂ) :
+     (star v ⬝ᵥ A *ᵥ v).im = 0 := by
+-  have h := congrArg Complex.im (hA.star_dotProduct_mulVec_comm v v)
+-  simp only [Complex.star_def, Complex.conj_im] at h
+-  linarith
++  exact hA.im_star_dotProduct_mulVec_self v
+ 
+ /-- Positivity in the complex representation is precisely positivity of the original
+ quaternionic form, not an additional analytic assumption. -/
+@@ -129,7 +127,8 @@
+ theorem complexify_hessianMap_posSemidef {n s : ℕ} (e : Fin s → Quaternion ℝ)
+     {H : Matrix (Fin n × Fin s) (Fin n × Fin s) ℝ} (hH : H.PosSemidef) :
+     (complexify (OAI.Analysis.Calculus.Quaternion.hessianMap e H)).PosSemidef := by
+-  apply (complexify_posSemidef_iff (OAI.Analysis.Calculus.Quaternion.hessianMap_isHermitian e H hH.isHermitian.isSymm)).mpr
++  apply (complexify_posSemidef_iff (OAI.Analysis.Calculus.Quaternion.hessianMap_isHermitian e H
++    (Matrix.isHermitian_iff_isSymm.mp hH.isHermitian))).mpr
+   exact OAI.Analysis.PDE.Dirichlet.hessianMap_nonneg e hH
+ 
+ /-- The determinant differential is nonnegative in an actual nonnegative real
+--- upstream/OAI/LinearAlgebra/Moore/PositiveInverse.lean
++++ port/OAI/LinearAlgebra/Moore/PositiveInverse.lean
+@@ -1,4 +1,6 @@
+ import OAI.LinearAlgebra.Moore.Form
++
++open scoped _root_.Quaternion
+ 
+ /-! A positive quaternionic matrix has a genuine two-sided quaternionic inverse. -/
+ 
+--- upstream/OAI/Analysis/PDE/Dirichlet/Comparison.lean
++++ port/OAI/Analysis/PDE/Dirichlet/Comparison.lean
+@@ -4,6 +4,7 @@
+ open Filter Set
+ open scoped Topology Matrix ComplexOrder
+ 
++open scoped _root_.Quaternion
+ noncomputable section
+ namespace OAI.Analysis.PDE.Dirichlet
+ 
+--- upstream/OAI/Analysis/PDE/Dirichlet/Derivative.lean
++++ port/OAI/Analysis/PDE/Dirichlet/Derivative.lean
+@@ -77,7 +77,7 @@
+     HasDerivAt (fun a : ℝ ↦ quaternionHessian e f (x + a • v) i j)
+       (quaternionHessian e (directionalDerivative f v) (x + t • v) i j) t := by
+   unfold quaternionHessian OAI.Analysis.Calculus.Quaternion.hessianMap
+-  convert HasDerivAt.sum
++  convert! HasDerivAt.sum
+     (u := Finset.univ) (fun α _ ↦ HasDerivAt.sum (u := Finset.univ)
+       (fun β _ ↦ (hasDerivAt_realHessian_path hf x v t (i, α) (j, β)).smul_const (e α * star (e β)))) using 1
+   funext a
+--- upstream/OAI/Analysis/PDE/Dirichlet/MatrixBounds.lean
++++ port/OAI/Analysis/PDE/Dirichlet/MatrixBounds.lean
+@@ -20,7 +20,7 @@
+   rw [hd, ht]
+   calc
+     ∏ i, hA.isHermitian.eigenvalues i ≤ ∏ _i : ι, ∑ j, hA.isHermitian.eigenvalues j :=
+-      Finset.prod_le_prod₀ (fun i _ ↦ hA.eigenvalues_nonneg i)
++      Finset.prod_le_prod (fun i _ ↦ hA.eigenvalues_nonneg i)
+         (fun i _ ↦ Finset.single_le_sum (fun j _ ↦ hA.eigenvalues_nonneg j) (Finset.mem_univ i))
+     _ = (∑ i, hA.isHermitian.eigenvalues i) ^ Fintype.card ι := by simp
+ 
+--- upstream/OAI/Analysis/PDE/Dirichlet/HessianBounds.lean
++++ port/OAI/Analysis/PDE/Dirichlet/HessianBounds.lean
+@@ -1,7 +1,7 @@
+ import OAI.Analysis.PDE.Dirichlet.SecondDerivative
+ 
+ open Set
+-open scoped ComplexOrder
++open scoped ComplexOrder _root_.Quaternion
+ 
+ noncomputable section
+ namespace OAI.Analysis.PDE.Dirichlet
+--- upstream/OAI/Analysis/PDE/Dirichlet/Covariance.lean
++++ port/OAI/Analysis/PDE/Dirichlet/Covariance.lean
+@@ -1,6 +1,8 @@
+ import OAI.Analysis.PDE.Dirichlet.AffineField
+ 
+-open scoped Matrix
++set_option backward.isDefEq.respectTransparency false
++
++open scoped Matrix _root_.Quaternion
+ 
+ noncomputable section
+ namespace OAI.Analysis.PDE.Dirichlet
+--- upstream/OAI/Analysis/PDE/Dirichlet/Symbol.lean
++++ port/OAI/Analysis/PDE/Dirichlet/Symbol.lean
+@@ -1,4 +1,6 @@
+ import OAI.Analysis.PDE.Dirichlet.Linearized
++
++open scoped _root_.Quaternion
+ 
+ /-! Strict positivity of the real rank-one symbol of the quaternionic linearization. -/
+ 
+--- upstream/OAI/Analysis/PDE/Dirichlet/QuaternionCoordinates.lean
++++ port/OAI/Analysis/PDE/Dirichlet/QuaternionCoordinates.lean
+@@ -3,7 +3,8 @@
+ import OAI.Analysis.PDE.Dirichlet.Symbol
+ import Mathlib.Analysis.InnerProductSpace.Dual
+ 
+-open scoped Matrix RealInnerProductSpace
++set_option backward.isDefEq.respectTransparency false
++open scoped Matrix RealInnerProductSpace _root_.Quaternion
+ 
+ noncomputable section
+ namespace OAI.Analysis.PDE.Dirichlet
+--- upstream/OAI/Analysis/PDE/Dirichlet/CompactLimit.lean
++++ port/OAI/Analysis/PDE/Dirichlet/CompactLimit.lean
+@@ -14,7 +14,7 @@
+ 
+ theorem zeroExtend_apply {E Y : Type*} [Zero Y] {K : Set E}
+     (f : K → Y) {x : E} (hx : x ∈ K) : zeroExtend f x = f ⟨x, hx⟩ := by
+-  simp only [zeroExtend, dite_eq_left hx]
++  simp only [zeroExtend, dif_pos hx]
+ 
+ theorem uniform_limit_zeroExtend {E Y : Type*} [UniformSpace Y] [Zero Y]
+     {K : Set E} {u : ℕ → E → Y} {v : K → Y}
+--- upstream/OAI/Analysis/PDE/Schauder/Calculus/Schauder/Compact.lean
++++ port/OAI/Analysis/PDE/Schauder/Calculus/Schauder/Compact.lean
+@@ -47,7 +47,8 @@
+   intro u hu huc H hH hh x z
+   have hk (k : ℕ) : ‖fderiv ℝ (fderiv ℝ (smoothData (standardMollifier m k) u)) z -
+       fderiv ℝ (fderiv ℝ (smoothData (standardMollifier m k) u)) x‖ ≤ C * H * ‖z - x‖ ^ α := by
+-    apply hb _ ((contDiff_smoothData _ u hu.continuous).of_le (by simp))
++    apply hb _ ((contDiff_smoothData _ u hu.continuous).of_le
++      (by exact WithTop.coe_le_coe.mpr le_top))
+       (hasCompactSupport_smoothData _ u huc) H hH
+     intro a b
+     rw [laplacian_smoothData _ u hu huc]
+--- upstream/OAI/Analysis/PDE/Schauder/Boundary/Jet/LiftCompact.lean
++++ port/OAI/Analysis/PDE/Schauder/Boundary/Jet/LiftCompact.lean
+@@ -21,7 +21,7 @@
+ theorem contDiff_compactBoundaryLift (hα : 0 < α) (hαone : α < 1)
+     (e : E) (he : ‖e‖ = 1) (R : ℝ) (h : OAI.Analysis.Normed.Function.Holder.HolderMap E ℝ α) :
+     ContDiff ℝ 2 (compactBoundaryLift e R h) :=
+-  ((contDiff_radialCutoff R).of_le (by norm_num)).mul
++  ((contDiff_radialCutoff R).of_le (by exact WithTop.coe_le_coe.mpr le_top)).mul
+     (contDiff_regularizedBoundaryLift hα hαone e he h)
+ 
+ theorem hasCompactSupport_compactBoundaryLift (e : E) {R : ℝ} (hR : 0 < R)
+@@ -35,7 +35,8 @@
+   obtain ⟨C, hC, hh⟩ := exists_regularizedBoundaryLift_hessian_holder hα hαone e he h
+   exact OAI.Analysis.PDE.Nonlinear.exists_cutoff_hessian_holder (radialCutoff R)
+     (regularizedBoundaryLift e (OAI.Analysis.Normed.Function.Holder.HolderMap.value h))
+-    ((contDiff_radialCutoff R).of_le (by norm_num)) (hasCompactSupport_radialCutoff hR)
++    ((contDiff_radialCutoff R).of_le (by exact WithTop.coe_le_coe.mpr le_top))
++    (hasCompactSupport_radialCutoff hR)
+     (contDiff_regularizedBoundaryLift hα hαone e he h) 0
+     (r := 2 * R) (R := 2 * R + 1) (by linarith) (by linarith) hα.le hαone.le hC
+     (fun x ↦ ⟨radialCutoff_nonneg R x, radialCutoff_le_one R x⟩)
+--- upstream/OAI/Analysis/PDE/Elliptic/Determinant.lean
++++ port/OAI/Analysis/PDE/Elliptic/Determinant.lean
+@@ -16,7 +16,7 @@
+   calc
+     ∏ i, hA.isHermitian.eigenvalues i ≤
+         ∏ _i : ι, ∑ j, hA.isHermitian.eigenvalues j := by
+-      apply Finset.prod_le_prod₀
++      apply Finset.prod_le_prod
+       · intro i _
+         exact hA.eigenvalues_nonneg i
+       · intro i _
+--- upstream/OAI/Analysis/PDE/Elliptic/LocalizedABP.lean
++++ port/OAI/Analysis/PDE/Elliptic/LocalizedABP.lean
+@@ -27,17 +27,17 @@
+   have hg : ∀ x ∈ negativeContactSet K f, ellipticTrace A f x ≤ g x := by
+     intro x hx
+     by_cases hs : x ∈ S
+-    · simpa only [g, ite_eq_left hs] using hinside x hx hs
+-    · simpa only [g, ite_eq_right hs] using houtside x hx hs
++    · simpa only [g, if_pos hs] using hinside x hx hs
++    · simpa only [g, if_neg hs] using houtside x hx hs
+   have h := abp_negative_contact_bound μ hK hf hx₀ hnegative hboundary hR hradius A hlam hA g hg
+   have hn : Module.finrank ℝ E ≠ 0 := (Module.finrank_pos (R := ℝ) (M := E)).ne'
+   have heq : (fun x ↦ ENNReal.ofReal ((max (g x) 0 / lam) ^ Module.finrank ℝ E)) =
+       S.indicator (fun _ ↦ ENNReal.ofReal (B / lam) ^ Module.finrank ℝ E) := by
+     funext x
+     by_cases hs : x ∈ S
+-    · simp only [g, ite_eq_left hs, max_eq_left hB, indicator_of_mem hs,
++    · simp only [g, if_pos hs, max_eq_left hB, indicator_of_mem hs,
+         ENNReal.ofReal_pow (div_nonneg hB hlam.le)]
+-    · simp only [g, ite_eq_right hs, max_self, zero_div, zero_pow hn,
++    · simp only [g, if_neg hs, max_self, zero_div, zero_pow hn,
+         ENNReal.ofReal_zero, indicator_of_notMem hs]
+   rw [heq, lintegral_indicator hS, lintegral_const] at h
+   simpa only [Measure.restrict_apply MeasurableSet.univ, univ_inter,
+--- upstream/OAI/Analysis/PDE/Elliptic/TailPointwise.lean
++++ port/OAI/Analysis/PDE/Elliptic/TailPointwise.lean
+@@ -50,7 +50,7 @@
+         mul_comm (↑(k + 1) : ℝ) p, ENNReal.rpow_mul_natCast] using h
+     calc
+       ENNReal.ofReal t ^ p ≤ (ENNReal.ofReal M ^ p) ^ (k + 1) := hb
+-      _ = (if M ^ k < t then (ENNReal.ofReal M ^ p) ^ (k + 1) else 0) := by rw [ite_eq_left hk]
++      _ = (if M ^ k < t then (ENNReal.ofReal M ^ p) ^ (k + 1) else 0) := by rw [if_pos hk]
+       _ ≤ ∑' j : ℕ, if M ^ j < t then (ENNReal.ofReal M ^ p) ^ (j + 1) else 0 :=
+         ENNReal.le_tsum (f := fun j : ℕ ↦
+           if M ^ j < t then (ENNReal.ofReal M ^ p) ^ (j + 1) else 0) k
+--- upstream/OAI/LinearAlgebra/Moore/Cofactor.lean
++++ port/OAI/LinearAlgebra/Moore/Cofactor.lean
+@@ -4,11 +4,12 @@
+ variation, and its positivity on the closed positive cone. -/
+ 
+ noncomputable section
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace OAI.LinearAlgebra.Moore
+ 
+ open Matrix OAI.Analysis.PDE.Dirichlet OAI.Analysis.Calculus.Quaternion
+-open scoped MatrixOrder ComplexOrder
++open scoped MatrixOrder ComplexOrder _root_.Quaternion
+ 
+ def quaternionDualVector (L : Quaternion ℝ →ₗ[ℝ] ℝ) : Quaternion ℝ :=
+   ⟨L 1, L ⟨0, 1, 0, 0⟩, L ⟨0, 0, 1, 0⟩, L ⟨0, 0, 0, 1⟩⟩
+--- upstream/OAI/Analysis/PDE/Dirichlet/AdaptedBasis.lean
++++ port/OAI/Analysis/PDE/Dirichlet/AdaptedBasis.lean
+@@ -53,7 +53,7 @@
+ theorem adaptedNormalBasis_tangent {n : ℕ} (ν : Fin n → Q) (k j : Fin n)
+     (hν : quaternionPairing ν ν = 1) (hj : j ≠ k) :
+     quaternionPairing ν (fun i ↦ adaptedNormalBasis ν k i j) = 0 := by
+-  simp only [quaternionPairing, adaptedNormalBasis_apply, ite_eq_right hj, mul_sub,
++  simp only [quaternionPairing, adaptedNormalBasis_apply, if_neg hj, mul_sub,
+     mul_ite, mul_one, mul_zero, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ,
+     ite_true, ← mul_assoc, ← Finset.sum_mul]
+   change star (ν j) - quaternionPairing ν ν * star (ν j) = 0
+--- upstream/OAI/Analysis/PDE/Schauder/Calculus/Boundary/Glue.lean
++++ port/OAI/Analysis/PDE/Schauder/Calculus/Boundary/Glue.lean
+@@ -1,4 +1,4 @@
+-import OAI.Analysis.PDE.Schauder.Calculus.Schauder.Compact
++import Mathlib
+ 
+ /-! Differentiability of actual functions glued along a level set. -/
+ 
+@@ -18,34 +18,34 @@
+     (hval : ∀ y, ℓ y = 0 → f y = g y) (hder : ℓ x = 0 → f' = g') :
+     HasFDerivAt (levelGlue ℓ f g) (if 0 ≤ ℓ x then f' else g') x := by
+   rcases lt_trichotomy 0 (ℓ x) with hx | hx | hx
+-  · rw [ite_eq_left hx.le]
++  · rw [if_pos hx.le]
+     apply hf.congr_of_eventuallyEq
+     filter_upwards [(isOpen_lt continuous_const hℓ).mem_nhds hx] with y hy
+-    exact ite_eq_left (le_of_lt hy)
++    exact if_pos (le_of_lt hy)
+   · have hx0 : ℓ x = 0 := hx.symm
+-    rw [ite_eq_left (by linarith)]
++    rw [if_pos (by linarith)]
+     have hp : HasFDerivWithinAt (levelGlue ℓ f g) f' {y | 0 ≤ ℓ y} x := by
+       apply hf.hasFDerivWithinAt.congr'
+       · intro y hy
+-        exact ite_eq_left hy
++        exact if_pos hy
+       · exact hx0.ge
+     have hm : HasFDerivWithinAt (levelGlue ℓ f g) f' {y | ℓ y ≤ 0} x := by
+       rw [hder hx0]
+       apply hg.hasFDerivWithinAt.congr'
+       · intro y hy
+         by_cases hh : 0 ≤ ℓ y
+-        · exact (ite_eq_left hh).trans (hval y (le_antisymm hy hh))
+-        · exact ite_eq_right hh
++        · exact (if_pos hh).trans (hval y (le_antisymm hy hh))
++        · exact if_neg hh
+       · exact hx0.le
+     have hu : {y | 0 ≤ ℓ y} ∪ {y | ℓ y ≤ 0} = Set.univ := by
+       ext y
+       simp only [mem_union, Set.mem_ofPred_eq, mem_univ, iff_true]
+       exact le_total 0 (ℓ y)
+     simpa only [hu, hasFDerivWithinAt_univ] using hp.union hm
+-  · rw [ite_eq_right (not_le.mpr hx)]
++  · rw [if_neg (not_le.mpr hx)]
+     apply hg.congr_of_eventuallyEq
+     filter_upwards [(isOpen_lt hℓ continuous_const).mem_nhds hx] with y hy
+-    exact ite_eq_right (not_le.mpr hy)
++    exact if_neg (not_le.mpr hy)
+ 
+ theorem contDiff_one_levelGlue (ℓ : E → ℝ) (hℓ : Continuous ℓ) (f g : E → F)
+     (hf : ContDiff ℝ 1 f) (hg : ContDiff ℝ 1 g)
+--- upstream/OAI/Analysis/PDE/Schauder/Calculus/Boundary/C2Reflection.lean
++++ port/OAI/Analysis/PDE/Schauder/Calculus/Boundary/C2Reflection.lean
+@@ -89,7 +89,7 @@
+   rw [hh]
+   by_cases hx : 0 ≤ inner ℝ e x
+   · simp [levelGlue, hx]
+-  · simp only [levelGlue, ite_eq_right hx]
++  · simp only [levelGlue, if_neg hx]
+     exact second_fderiv_neg_pullback u hu (normalReflection e).toContinuousLinearEquiv.toContinuousLinearMap x v w
+ 
+ end OAI.Analysis.PDE.Schauder
+--- upstream/OAI/Analysis/PDE/Schauder/Calculus/Boundary/Laplacian.lean
++++ port/OAI/Analysis/PDE/Schauder/Calculus/Boundary/Laplacian.lean
+@@ -64,9 +64,9 @@
+     (EuclideanSpace.single j 1) (EuclideanSpace.single j 1)) = oddNormalExtension e (laplacian u) x
+   simp_rw [second_fderiv_oddNormalExtension e he u hu hz hn]
+   by_cases hx : 0 ≤ inner ℝ e x
+-  · simp only [ite_eq_left hx, oddNormalExtension]
++  · simp only [if_pos hx, oddNormalExtension]
+     rw [laplacian_coordinate]
+-  · simp only [ite_eq_right hx, oddNormalExtension]
++  · simp only [if_neg hx, oddNormalExtension]
+     rw [laplacian_coordinate, ← Finset.sum_neg_distrib]
+     apply Finset.sum_congr rfl
+     intro j _
+--- upstream/OAI/Analysis/PDE/Schauder/Boundary/Jet/LiftJets.lean
++++ port/OAI/Analysis/PDE/Schauder/Boundary/Jet/LiftJets.lean
+@@ -33,7 +33,7 @@
+   have hf := (hasFDerivAt_regularizedBoundaryLift_boundary e he h hx).fderiv
+   have hh := OAI.Analysis.PDE.Nonlinear.cutoff_hessian (radialCutoff R)
+     (regularizedBoundaryLift e (OAI.Analysis.Normed.Function.Holder.HolderMap.value h))
+-    ((contDiff_radialCutoff R).of_le (by norm_num))
++    ((contDiff_radialCutoff R).of_le (by exact WithTop.coe_le_coe.mpr le_top))
+     (contDiff_regularizedBoundaryLift hα hαone e he h) x
+   change fderiv ℝ (fderiv ℝ (fun y ↦ radialCutoff R y *
+     regularizedBoundaryLift e (OAI.Analysis.Normed.Function.Holder.HolderMap.value h) y)) x = _
+--- upstream/OAI/Analysis/PDE/Schauder/Calculus/Boundary/EvenExtension.lean
++++ port/OAI/Analysis/PDE/Schauder/Calculus/Boundary/EvenExtension.lean
+@@ -15,7 +15,7 @@
+ theorem normalFold_nonneg (e x : E) (he : ‖e‖ = 1) : 0 ≤ inner ℝ e (normalFold e x) := by
+   by_cases hx : 0 ≤ inner ℝ e x
+   · simp [normalFold, hx]
+-  · simp only [normalFold, ite_eq_right hx, inner_normalReflection e x he]
++  · simp only [normalFold, if_neg hx, inner_normalReflection e x he]
+     linarith
+ 
+ omit [FiniteDimensional ℝ E] in
+@@ -40,11 +40,11 @@
+     ‖normalFold e x - normalFold e y‖ ≤ ‖x - y‖ := by
+   by_cases hx : 0 ≤ inner ℝ e x <;> by_cases hy : 0 ≤ inner ℝ e y
+   · simp [normalFold, hx, hy]
+-  · simpa only [normalFold, ite_eq_left hx, ite_eq_right hy] using
++  · simpa only [normalFold, if_pos hx, if_neg hy] using
+       norm_sub_normalReflection_le e x y he hx (le_of_lt (lt_of_not_ge hy))
+-  · simpa only [normalFold, ite_eq_right hx, ite_eq_left hy, norm_sub_rev] using
++  · simpa only [normalFold, if_neg hx, if_pos hy, norm_sub_rev] using
+       norm_sub_normalReflection_le e y x he hy (le_of_lt (lt_of_not_ge hx))
+-  · simp only [normalFold, ite_eq_right hx, ite_eq_right hy, ← map_sub, (normalReflection e).norm_map, le_refl]
++  · simp only [normalFold, if_neg hx, if_neg hy, ← map_sub, (normalReflection e).norm_map, le_refl]
+ 
+ omit [FiniteDimensional ℝ E] in
+ theorem normalFold_lipschitz (e : E) (he : ‖e‖ = 1) : LipschitzWith 1 (normalFold e) := by
+--- upstream/OAI/Analysis/PDE/Schauder/Calculus/Boundary/EvenHolder.lean
++++ port/OAI/Analysis/PDE/Schauder/Calculus/Boundary/EvenHolder.lean
+@@ -60,7 +60,7 @@
+   refine ⟨F, ?_, ?_, ?_⟩
+   · intro x hx
+     change f (normalFold e x) = f x
+-    simp only [normalFold, ite_eq_left hx]
++    simp only [normalFold, if_pos hx]
+   · intro x hx
+     change f (normalFold e x) = 0
+     exact hs _ (by simpa only [norm_normalFold] using hx)
+--- upstream/OAI/Analysis/Calculus/FiniteExtension/Halfspace/Extension/Glue.lean
++++ port/OAI/Analysis/Calculus/FiniteExtension/Halfspace/Extension/Glue.lean
+@@ -54,12 +54,12 @@
+   apply continuous_of_closed_halves ℓ hℓ
+   · apply hf.congr
+     intro x hx
+-    exact ite_eq_left hx
++    exact if_pos hx
+   · apply hg.congr
+     intro x hx
+     by_cases hp : 0 ≤ ℓ x
+-    · exact (ite_eq_left hp).trans (heq x (le_antisymm hx hp))
+-    · exact ite_eq_right hp
++    · exact (if_pos hp).trans (heq x (le_antisymm hx hp))
++    · exact if_neg hp
+ 
+ /-- Matching finite Taylor jets on complementary closed sides give an
+ actual global classical Taylor expansion, including on the interface. -/
+@@ -73,28 +73,28 @@
+   constructor
+   · intro x
+     by_cases hx : 0 ≤ ℓ x
+-    · simpa only [OAI.Analysis.PDE.Schauder.levelGlue, ite_eq_left hx] using hp.zero_eq x hx
+-    · simpa only [OAI.Analysis.PDE.Schauder.levelGlue, ite_eq_right hx] using hq.zero_eq x (le_of_not_ge hx)
++    · simpa only [OAI.Analysis.PDE.Schauder.levelGlue, if_pos hx] using hp.zero_eq x hx
++    · simpa only [OAI.Analysis.PDE.Schauder.levelGlue, if_neg hx] using hq.zero_eq x (le_of_not_ge hx)
+   · intro m hm
+     have hmN : m < N := by exact_mod_cast hm
+     apply hasFDerivAt_of_closed_halves ℓ hℓ
+     · intro x hx
+-      simp only [OAI.Analysis.PDE.Schauder.levelGlue, ite_eq_left hx]
++      simp only [OAI.Analysis.PDE.Schauder.levelGlue, if_pos hx]
+       apply (hp.fderivWithin m hm x hx).congr'
+       · intro y hy
+-        exact ite_eq_left hy
++        exact if_pos hy
+       · exact hx
+     · intro x hx
+       have hd : OAI.Analysis.PDE.Schauder.levelGlue ℓ (fun y => p y m.succ) (fun y => q y m.succ) x = q x m.succ := by
+         by_cases hp0 : 0 ≤ ℓ x
+-        · exact (ite_eq_left hp0).trans (heq _ (by omega) x (le_antisymm hx hp0))
+-        · exact ite_eq_right hp0
++        · exact (if_pos hp0).trans (heq _ (by omega) x (le_antisymm hx hp0))
++        · exact if_neg hp0
+       rw [hd]
+       apply (hq.fderivWithin m hm x hx).congr'
+       · intro y hy
+         by_cases hp0 : 0 ≤ ℓ y
+-        · exact (ite_eq_left hp0).trans (heq m (by omega) y (le_antisymm hy hp0))
+-        · exact ite_eq_right hp0
++        · exact (if_pos hp0).trans (heq m (by omega) y (le_antisymm hy hp0))
++        · exact if_neg hp0
+       · exact hx
+   · intro m hm
+     apply continuous_levelGlue_of_closed_halves ℓ hℓ _ _ (hp.cont m hm) (hq.cont m hm)
+--- upstream/OAI/Analysis/Calculus/FiniteExtension/Halfspace/Extension/Taylor.lean
++++ port/OAI/Analysis/Calculus/FiniteExtension/Halfspace/Extension/Taylor.lean
+@@ -1,5 +1,7 @@
+ import OAI.Analysis.Calculus.FiniteExtension.Halfspace.Extension.Glue
+ import OAI.Analysis.Calculus.FiniteExtension.Halfspace.Extension.Map
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-! Finite reflected Taylor series on the negative halfspace. -/
+ 
+@@ -20,10 +22,8 @@
+   · intro x hx
+     rfl
+   · intro m hm x hx
+-    convert (hasFDerivAt_const (𝕜 := ℝ)
++    convert! (hasFDerivAt_const (𝕜 := ℝ)
+       (0 : ContinuousMultilinearMap ℝ (fun _ : Fin m => E) F) x).hasFDerivWithinAt using 1
+-    ext v w
+-    rfl
+   · intro m hm
+     exact continuousOn_const
+ 
+@@ -36,9 +36,7 @@
+     change c • (p x 0).curry0 = c • f x
+     rw [hp.zero_eq x hx]
+   · intro m hm x hx
+-    convert (hp.fderivWithin m hm x hx).const_smul c using 1
+-    ext v w
+-    rfl
++    convert! (hp.fderivWithin m hm x hx).const_smul c using 1
+   · intro m hm
+     exact (hp.cont m hm).const_smul c
+ 
+@@ -63,7 +61,6 @@
+       simp only [Finset.sum_insert hi, Pi.add_apply]
+     · intro m hm x hx
+       simp [Finset.sum_insert hi]
+-      rfl
+ 
+ def reflectedValue (N : ℕ) (ℓ : E →L[ℝ] ℝ) (ν : E) (f : E → F) (x : E) : F :=
+   ∑ j : Fin N, OAI.Analysis.Normed.Function.Sobolev.reflectionCoefficient N j • f (reflectionLinear ℓ ν (OAI.Analysis.Normed.Function.Sobolev.reflectionNode j) x)
+--- upstream/OAI/Analysis/Calculus/FiniteExtension/Halfspace/Extension.lean
++++ port/OAI/Analysis/Calculus/FiniteExtension/Halfspace/Extension.lean
+@@ -38,7 +38,7 @@
+   refine ⟨contDiff_finite_reflection ℓ ν hν f _
+     (hf.ftaylorSeriesWithin (uniqueDiffOn_positive_halfspace ℓ ν hν)), ?_⟩
+   intro x hx
+-  exact ite_eq_left hx
++  exact if_pos hx
+ 
+ theorem exists_contDiff_extension_of_contDiffOn_halfspace {N : ℕ}
+     (ℓ : E →L[ℝ] ℝ) (ν : E) (hν : ℓ ν = 1) (f : E → F)
